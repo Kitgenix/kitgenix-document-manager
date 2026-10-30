@@ -1,5 +1,35 @@
 # Changelog
 
+## 2.2.0 – 30 October 2026
+
+- **Fix:** Viewing a document inline no longer inflates its view count or exhausts a signed share link's use limit. Browsers stream PDFs and other inline-viewable files as many separate byte-range requests, and every one of them was previously counted as a full view or download, so a single open could add dozens of views and a link set to "1 use" could be exhausted by the first fraction of a second of loading, 403-ing the rest of the file for the person it was sent to. Only the first byte-range request of a transfer (or a plain, non-range request) is now counted, and repeat countable requests for the same document from the same visitor within a 30-minute window are deduplicated so one view or download is never counted twice, using a hashed visitor fingerprint plus a short-lived, self-verifying session cookie - neither of which is stored or usable for access control.
+- **Security:** Uploaded documents are now stored under an unguessable filename (a random suffix is added before the extension, e.g. `report-kdm-<random>.pdf`). On servers that ignore the folder's `.htaccess` rules, such as nginx, a protected document could previously be downloaded directly by guessing its URL, bypassing visibility, role and share-link checks.
+- **Security:** Documents uploaded by earlier versions are renamed the same way automatically, in small batches while you use wp-admin, including any generated preview images. A file that cannot be renamed is left in place and recorded in the Log tab.
+- **New:** Added a Site Health test that checks whether files in the documents folder can be downloaded directly, and shows the nginx rule needed to block the folder if they can.
+- **New:** Added a searchable public document library shortcode, `[kitgenix_document_manager_library]`. It lists every live document the current visitor is allowed to access, with search across titles and descriptions, category and file-type filters, sorting (title, newest, recently updated) and pagination. Restricted, private, scheduled, archived and expired documents are never listed, and categories or file types that only contain them are not offered as filters. A signed share link in the page URL never adds documents to the listing.
+- **New:** The library can be limited to one or more categories (including child categories) with `category="..."`, and supports `per_page`, `columns`, `orderby`, filter visibility toggles, a custom empty message and all document card presentation attributes.
+- **New:** Library filtering works as a plain form without JavaScript; with JavaScript, results update in place as visitors type or change a filter.
+- **New:** Added a Document Library card with a copyable shortcode to the Frontend tab.
+- **Improved:** Download filenames, the Documents list, the document editor and version history continue to show the original filename without the random suffix.
+- **Fix:** The document post type mapped its singular `edit_post`/`read_post`/`delete_post` capabilities to the same flat management capability used everywhere else, which made WordPress treat every check of that capability as a `delete_post` check missing a post ID and log a "called incorrectly" notice on the Kitgenix admin menu and the plugin's own settings page. Those singular capabilities are no longer set explicitly, so WordPress derives them safely instead.
+- **Improved:** Raised the minimum PHP version to 8.2 (`Requires PHP: 8.2`).
+- **Improved:** Tested up to WordPress 7.4, and reviewed for compatibility with PHP 8.2 to 8.5. The full codebase passes syntax checks on PHP 8.5 and a PHPCompatibility scan for PHP 8.2–8.5, and uses no dynamic properties or functions deprecated in PHP 8.2–8.5.
+- **Dev:** Corrected the WordPress coding-standards (PHPCS) suppression comments on the filename-migration's `rename()` calls so they match the sniff's actual code; no behaviour change.
+- **Dev:** Removed the PluginScore verification code from the readme, as Kitgenix Plugin Score has been discontinued.
+- **Dev:** Bumped the version to 2.2.0 across the plugin.
+- **Dev:** Added the `kitgenix_document_manager_library_query_args` and `kitgenix_document_manager_library_query_limit` filters.
+- **Dev:** Card option handling is now shared between the card and library shortcodes through `Shortcode::resolve_card_options()` and `Shortcode::render_card()`.
+- **Documentation:** Regenerated the `.pot` translation template for 2.2.0.
+- **Documentation:** The readme changelog now lists only the current release. The full release history is in `CHANGELOG.md`.
+
+## 2.1.2 – 13 October 2026
+
+- **Fix:** Bump version to 2.1.2 across the plugin.
+
+## 2.1.1 – 13 October 2026
+
+- **Fix:** Updated PluginScore Verification code.
+
 ## 2.1.0 – 13 October 2026
 
 - **New:** Added a configurable log auto-delete setting (7/14/30 days) to automatically remove old event log entries.

@@ -3,12 +3,11 @@ Contributors: kitgenix
 Donate link: https://www.paypal.com/donate/?hosted_button_id=KALF36K6JJ9B2
 Tags: document management, document library, secure downloads, file sharing, access control
 Requires at least: 6.0
-Tested up to: 7.1
-Requires PHP: 8.1
-Stable tag: 2.1.2
+Tested up to: 7.4
+Requires PHP: 8.2
+Stable tag: 2.2.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
-PluginScore Verification: pluginscore-verify-cd292433102057b9f2688f52b38c2505
 
 Manage WordPress documents with stable links, access control, signed sharing, versions, scheduling and local analytics.
 
@@ -41,13 +40,15 @@ Built by [Kitgenix](https://kitgenix.com/).
 * Batch upload and bulk administration tools.
 * Existing Media Library attachment selection.
 * Frontend document-card and text-link shortcodes.
+* Searchable, filterable public document library that only lists documents each visitor can access.
 * Admin Shortcode Builder for locating documents and generating markup.
 * Local aggregate document views/download analytics.
 * REST metadata access subject to document permissions.
 * Single HTTP byte-range support for compatible downloads/media seeking.
 * Conditional ETag/Last-Modified responses for eligible public files.
 * Attachment access guards for protected managed files.
-* Site Health test for the dedicated document upload directory.
+* Site Health tests for the dedicated document upload directory, including a check that its files cannot be downloaded directly (with the nginx rule to add if they can).
+* Unguessable stored filenames, so documents cannot be fetched by guessing their URL even on servers that ignore `.htaccess`.
 * Settings/category portability without exporting protected files or share secrets.
 * Capped local event log for operational diagnostics.
 
@@ -101,7 +102,13 @@ A card can be rendered with:
 
 The card shortcode can also display several comma-separated document slugs and supports presentation attributes for button labels/styles, image size, alignment, target behaviour and the visibility of file metadata/description.
 
-Protected documents are not revealed by the shortcode to visitors who fail the document's access rules.
+A searchable, filterable document library can be rendered with:
+
+`[kitgenix_document_manager_library]`
+
+The library lists every live document the current visitor is allowed to access, with a search box (title and description), category and file-type filters, sorting and pagination. It can be limited to specific categories with `category="slug-a,slug-b"`, and supports `per_page`, `columns`, `orderby` (`title`, `newest`, `updated`), `show_search`, `show_category_filter`, `show_type_filter`, `show_sort`, `empty_message` and the same presentation attributes as the card shortcode. Filtering works without JavaScript and updates in place when JavaScript is available.
+
+Protected documents are not revealed by the shortcodes to visitors who fail the document's access rules. The library also hides categories and file types that only contain documents the visitor cannot access.
 
 = Local Document Analytics =
 
@@ -267,78 +274,31 @@ If the plugin is useful to your site, you can also use the Donate link at the to
 
 == Upgrade Notice ==
 
-= 2.1.2 =
-Version 2.1.2 is recommended for all sites.
+= 2.2.0 =
+Security release: stored documents now get unguessable filenames, so they cannot be downloaded directly on nginx. Existing files are renamed automatically. Recommended for all sites.
 
 == Changelog ==
 
-= 2.1.2 (13 October 2026) =
+= 2.2.0 (30 October 2026) =
 
-* Fix: Bump version to 2.1.2 across the plugin.
+* Fix: Viewing a document inline no longer inflates its view count or exhausts a signed share link's use limit. Browsers stream PDFs and other inline-viewable files as many separate byte-range requests, and every one of them was previously counted as a full view or download, so a single open could add dozens of views and a link set to "1 use" could be exhausted by the first fraction of a second of loading, 403-ing the rest of the file for the person it was sent to. Only the first byte-range request of a transfer (or a plain, non-range request) is now counted, and repeat countable requests for the same document from the same visitor within a 30-minute window are deduplicated so one view or download is never counted twice, using a hashed visitor fingerprint plus a short-lived, self-verifying session cookie - neither of which is stored or usable for access control.
+* Security: Uploaded documents are now stored under an unguessable filename (a random suffix is added before the extension, e.g. `report-kdm-<random>.pdf`). On servers that ignore the folder's `.htaccess` rules, such as nginx, a protected document could previously be downloaded directly by guessing its URL, bypassing visibility, role and share-link checks.
+* Security: Documents uploaded by earlier versions are renamed the same way automatically, in small batches while you use wp-admin, including any generated preview images. A file that cannot be renamed is left in place and recorded in the Log tab.
+* New: Added a Site Health test that checks whether files in the documents folder can be downloaded directly, and shows the nginx rule needed to block the folder if they can.
+* New: Added a searchable public document library shortcode, `[kitgenix_document_manager_library]`. It lists every live document the current visitor is allowed to access, with search across titles and descriptions, category and file-type filters, sorting (title, newest, recently updated) and pagination. Restricted, private, scheduled, archived and expired documents are never listed, and categories or file types that only contain them are not offered as filters. A signed share link in the page URL never adds documents to the listing.
+* New: The library can be limited to one or more categories (including child categories) with `category="..."`, and supports `per_page`, `columns`, `orderby`, filter visibility toggles, a custom empty message and all document card presentation attributes.
+* New: Library filtering works as a plain form without JavaScript; with JavaScript, results update in place as visitors type or change a filter.
+* New: Added a Document Library card with a copyable shortcode to the Frontend tab.
+* Improved: Download filenames, the Documents list, the document editor and version history continue to show the original filename without the random suffix.
+* Fix: The document post type mapped its singular `edit_post`/`read_post`/`delete_post` capabilities to the same flat management capability used everywhere else, which made WordPress treat every check of that capability as a `delete_post` check missing a post ID and log a "called incorrectly" notice on the Kitgenix admin menu and the plugin's own settings page. Those singular capabilities are no longer set explicitly, so WordPress derives them safely instead.
+* Improved: Raised the minimum PHP version to 8.2 (`Requires PHP: 8.2`).
+* Improved: Tested up to WordPress 7.4, and reviewed for compatibility with PHP 8.2 to 8.5. The full codebase passes syntax checks on PHP 8.5 and a PHPCompatibility scan for PHP 8.2–8.5, and uses no dynamic properties or functions deprecated in PHP 8.2–8.5.
+* Dev: Corrected the WordPress coding-standards (PHPCS) suppression comments on the filename-migration's `rename()` calls so they match the sniff's actual code; no behaviour change.
+* Dev: Removed the PluginScore verification code from the readme, as Kitgenix Plugin Score has been discontinued.
+* Dev: Bumped the version to 2.2.0 across the plugin.
+* Dev: Added the `kitgenix_document_manager_library_query_args` and `kitgenix_document_manager_library_query_limit` filters.
+* Dev: Card option handling is now shared between the card and library shortcodes through `Shortcode::resolve_card_options()` and `Shortcode::render_card()`.
+* Documentation: Regenerated the `.pot` translation template for 2.2.0.
+* Documentation: The readme changelog now lists only the current release. The full release history is in `CHANGELOG.md`.
 
-= 2.1.1 (13 October 2026) =
-
-* Fix: Updated PluginScore Verification code.
-
-= 2.1.0 (13 October 2026) =
-
-* New: Added a configurable log auto-delete setting (7/14/30 days) to automatically remove old event log entries.
-* New: Added a "Request a Feature" button to the Need Help? sidebar, linking directly to this plugin's page on the Kitgenix roadmap (https://roadmap.kitgenix.com).
-* New: Added a "Request a Feature" banner below the plugin grid on the Kitgenix Hub page, linking to the shared Kitgenix roadmap.
-
-= 2.0.0 (31 August 2026) =
-
-* New: Signed share links now support an optional maximum-use count (0 = unlimited), a one-click "Revoke link" action that immediately invalidates the current link, and a "Regenerate" action that rotates the signing secret so all previously issued links stop working, even if they have not yet expired. These controls are available from the Documents table, edit modal, and native document editor.
-* New: Document versions can now include an optional label or note, such as "2024 policy update", when replacing a file. The Versions list now also shows who replaced each version and when.
-* New: Added a unified document lifecycle state – Draft, Unavailable, Scheduled, Live, Restricted, Archived, or Expired – displayed as a badge on the Documents table.
-* New: Added Status, Visibility, and File Type filters to the Documents table alongside the existing search box.
-* New: Document lifecycle state is now included in the REST metadata endpoint.
-* New: Added an hourly background lifecycle check that detects state transitions such as a scheduled document becoming live even when nobody visits its link, triggering the new `kitgenix_document_manager_lifecycle_status_changed` hook and a Log tab entry.
-* New: Added an "Access preset" quick-fill control with Public, Logged-in Users, and Administrators Only options above the existing role, capability, and user-ID access fields on Add/Edit document forms and modals. Presets only pre-fill the existing fields and can still be adjusted before saving.
-* New: Added "Archive now" and "Clear lifecycle schedule" bulk actions.
-* New: Added confirmation prompts before bulk-setting documents to Public or bulk-archiving documents, helping prevent accidental visibility or lifecycle changes.
-* New: Added a Settings → Import/Export card for transferring plugin settings and categories between sites using JSON files. Documents, uploaded files, and analytics are intentionally excluded so private content cannot accidentally be bundled into an export.
-* New: Added the `kitgenix_document_manager_share_link_url` developer hook for filtering generated signed-share URLs.
-* New: Added the `kitgenix_document_manager_document_served` developer hook for responding when a document is successfully delivered.
-* New: Added the `kitgenix_document_manager_rest_document_response` developer hook for customising REST metadata responses.
-* New: Added the `kitgenix_document_manager_lifecycle_status_changed` developer hook for responding to document lifecycle transitions.
-* New: Redesigned the admin interface around the shared Kitgenix design system with a sticky topbar and grouped Documents navigation for All Documents, Categories, and Versions.
-* New: Added in-page settings search with "/" and Cmd/Ctrl+K keyboard shortcuts.
-* New: Added a light/dark theme toggle for the admin interface.
-* New: Added quick links to the Kitgenix Hub and other Kitgenix plugins from the shared admin topbar.
-* New: Added a responsive mobile menu for Kitgenix admin navigation on narrower screens.
-* New: Added Image Optimizer to the Kitgenix Hub and updated the MultiStore listing to its new "MultiStore for WooCommerce" name.
-* Improved: Stable document links now support HTTP Range requests for resumable downloads, PDF/video seeking, and download managers.
-* Improved: Valid single-range requests now return HTTP 206 responses with the appropriate `Content-Range` header.
-* Improved: Malformed or multi-range requests safely fall back to a full response, while out-of-bounds ranges return HTTP 416.
-* Improved: Large document files continue to stream from local disk in fixed-size chunks rather than being loaded entirely into PHP memory.
-* Improved: Reordered the Documents tab so the All Documents list is displayed full-width at the top, with Add Document and Batch Upload moved into stacked full-width cards below instead of the previous cramped two-column layout.
-* Improved: Redesigned settings and document forms with toggle switches replacing checkboxes, clearer field labels and descriptions, and consistent card headers throughout the admin interface.
-* Improved: Unified toast notifications, collapsible cards, copy-to-clipboard controls, and table search behaviour through the shared Kitgenix component library.
-* Improved: The Log tab now displays entries in a searchable, paginated table containing time, context, outcome, and a plain-English note instead of a plain text block.
-* Improved: Failed document uploads and replacements now report the specific underlying cause, including missing permissions, disk or filesystem permission problems, disallowed file types, and database errors, instead of displaying one generic "upload failed" message.
-* Improved: Upload and replacement failures are now recorded in the Log tab for easier diagnosis.
-* Improved: Rejected signed document links now distinguish between expired links, links issued before a security-key rotation, and genuinely tampered or invalid links.
-* Improved: Expired and pre-rotation links are treated as routine conditions requiring a new link, while invalid or tampered links are logged as genuine security concerns.
-* Improved: Added a reference table to the Log tab explaining what each recorded category means and whether administrator action is required.
-* Improved: The Support tab is now three focused cards – a donate card with a collapsible monthly-amount picker, a "what your support funds" summary, and a "get involved" panel for reviews and plugin links – replacing the previous stack of donate, trust, and community cards.
-* Improved: Moved the Log tab directly before Support in the admin navigation for a more logical workflow.
-* Fix: Resolved an issue where edit-document and edit-category modals could become out of sync between their visible state and the underlying hidden attribute.
-* Fix: The document card shortcode no longer renders an empty or broken card when a document has no attached file.
-* Fix: Resolved a markup nesting issue that could cause the Documents tab to render without its sidebar and shift the page layout to the left.
-* Fix: Number inputs throughout the settings screens are no longer cramped to a fixed 50px width.
-* Security: Document files are now protected from direct access through WordPress REST media endpoints such as `/wp/v2/media/{id}` and attachment permalinks, preventing these routes from bypassing the plugin's Private, Restricted, signed-link, and scheduling access controls.
-* Security: Added a dedicated document-media guard that blocks unauthorised single-item REST requests, excludes inaccessible attachments from REST collection queries, strips file-revealing fields as defence in depth, and returns a 404 response for protected attachment permalinks.
-* Security: REST and attachment-permalink protection applies to both files uploaded directly through Document Manager and files selected from the existing WordPress Media Library, without moving files or changing their existing URLs.
-* Security: Added `.htaccess`, `web.config`, and an empty `index.php` file to the plugin's dedicated uploads directory to prevent direct web access and directory listing on Apache, IIS, and compatible web servers.
-* Security: Documents continue to stream securely from local disk through the plugin rather than being proxied directly through the protected uploads directory.
-* Security: Nginx installations should configure an equivalent server-level `location` rule because WordPress plugins cannot modify Nginx server configuration directly.
-* Security: The "Allowed file extensions" setting is now intersected with the plugin's fixed, audited extension-to-MIME allowlist when settings are saved.
-* Security: Administrators are now warned when unsupported file extensions are entered or removed from the configured allowlist.
-* Security: Dangerous file formats, including SVG, PHP, and other executable types, remain excluded from the permitted document upload types.
-* Security: Hardened stable-link `Content-Disposition` headers against quote, carriage-return, and line-feed characters.
-* Security: Added explicit `Accept-Ranges` and `X-Content-Type-Options` headers to document responses.
-* Security: REST metadata responses for Private, Restricted, or signed-link-only documents now include `Cache-Control: private, no-store`, preventing intermediary caches and CDNs from retaining sensitive document metadata.
-* Removed: Removed the "theme button style" and "full width button" options from the document card shortcode and Frontend settings. Document card buttons now use either Outline or Solid styling.
-* Dev: Renamed frontend document card CSS classes from `kgx-dm-*` to `kitgenix-document-manager-*` for consistency with other Kitgenix plugins. Sites with custom CSS targeting the previous class names will need to update their selectors.
-* Dev: Refreshed the Kitgenix logo and icon asset set used across the plugin admin interface, Kitgenix Hub, and WordPress admin menu icon.
+Full release history is available in the plugin's `CHANGELOG.md` file.

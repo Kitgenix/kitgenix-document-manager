@@ -1094,3 +1094,110 @@ function kitgenix_document_manager_protect_upload_dir(): void {
         @file_put_contents( $index, "<?php\n// Silence is golden.\n" );
     }
 }
+
+/**
+ * Checks whether files in the plugin's upload subdirectory can be
+ * downloaded directly over HTTP, bypassing the `.htaccess`/`web.config`
+ * deny rules written by `kitgenix_document_manager_protect_upload_dir()`
+ * (which nginx, among others, does not honour). Writes a short-lived probe
+ * file, requests it by loopback, and caches the result for an hour so the
+ * Site Health screen doesn't trigger a new HTTP request on every view.
+ *
+ * @return array{checked: bool, exposed: bool|null}
+ */
+function kitgenix_document_manager_direct_access_status(): array {
+    $cached = get_transient( 'kitgenix_document_manager_site_health' );
+    if ( is_array( $cached ) && isset( $cached['checked'] ) ) {
+        return [
+            'checked' => (bool) $cached['checked'],
+            'exposed' => $cached['exposed'] ?? null,
+        ];
+    }
+
+    $result = [ 'checked' => false, 'exposed' => null ];
+
+    $info = kitgenix_document_manager_upload_dir();
+    $dir  = (string) ( $info['dir'] ?? '' );
+    $url  = (string) ( $info['url'] ?? '' );
+
+    if ( $dir === '' || $url === '' || ! kitgenix_document_manager_ensure_upload_dir() ) {
+        return $result;
+    }
+
+    $token      = wp_generate_password( 32, false, false );
+    $probe_name = 'kitgenix-dm-health-check-' . $token . '.txt';
+    $probe_path = trailingslashit( $dir ) . $probe_name;
+    $probe_url  = trailingslashit( $url ) . $probe_name;
+
+    // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- short-lived Site Health probe file; WP_Filesystem is not guaranteed to be initialized here, and the file is deleted immediately below regardless of outcome.
+    $written = @file_put_contents( $probe_path, $token );
+    if ( ! $written ) {
+        return $result;
+    }
+
+    $response = wp_remote_get(
+        $probe_url,
+        [
+            'timeout'   => 5,
+            'sslverify' => false,
+        ]
+    );
+
+    // phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink -- cleanup of the probe file created above.
+    @unlink( $probe_path );
+
+    if ( ! is_wp_error( $response ) ) {
+        $code = (int) wp_remote_retrieve_response_code( $response );
+        $body = (string) wp_remote_retrieve_body( $response );
+
+        $result['checked'] = true;
+        $result['exposed'] = ( 200 === $code && trim( $body ) === $token );
+    }
+
+    set_transient( 'kitgenix_document_manager_site_health', $result, HOUR_IN_SECONDS );
+
+    return $result;
+}
+
+/**
+ * `wp_handle_upload()` `unique_filename_callback`: gives every file stored
+ * in the plugin's upload subdirectory an unguessable name, so a protected
+ * document cannot be fetched by guessing its URL on servers that ignore the
+ * folder's `.htaccess`/`web.config` deny rules (e.g. nginx). Used both for
+ * new uploads (Uploader) and for renaming pre-2.2.0 files (Filename_Migration).
+ *
+ * @param string $dir      Directory the file will be stored in.
+ * @param string $filename Original (already `sanitize_file_name()`'d) filename.
+ * @param string $ext      Extension including the leading dot, e.g. ".pdf".
+ */
+function kitgenix_document_manager_unique_stored_filename( string $dir, string $filename, string $ext ): string {
+    $base = ( $ext !== '' && substr( $filename, -strlen( $ext ) ) === $ext )
+        ? substr( $filename, 0, -strlen( $ext ) )
+        : pathinfo( $filename, PATHINFO_FILENAME );
+    $base = rtrim( (string) $base, '.' );
+    if ( $base === '' ) {
+        $base = 'file';
+    }
+
+    $dir = $dir !== '' ? trailingslashit( $dir ) : '';
+
+    do {
+        $candidate = $base . '-kdm-' . bin2hex( random_bytes( 16 ) ) . $ext;
+    } while ( $dir !== '' && file_exists( $dir . $candidate ) );
+
+    return $candidate;
+}
+
+/**
+ * Strips the `-kdm-{32 hex}` unguessable-name suffix (see
+ * `kitgenix_document_manager_unique_stored_filename()`) so downloads and
+ * admin UI labels keep showing the file's original name. Accepts either a
+ * bare filename or a full path.
+ */
+function kitgenix_document_manager_display_filename( string $filename_or_path ): string {
+    $name = wp_basename( $filename_or_path );
+
+    $stripped = preg_replace( '/-kdm-[0-9a-f]{32}(?=\.[^.\/]+$)/i', '', $name );
+
+    return is_string( $stripped ) && $stripped !== '' ? $stripped : $name;
+}

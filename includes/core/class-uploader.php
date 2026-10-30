@@ -172,8 +172,9 @@ final class Uploader {
             $upload = wp_handle_upload(
                 $file,
                 [
-                    'test_form' => false,
-                    'mimes'     => $allowed_mimes,
+                    'test_form'                => false,
+                    'mimes'                    => $allowed_mimes,
+                    'unique_filename_callback' => __NAMESPACE__ . '\\kitgenix_document_manager_unique_stored_filename',
                 ]
             );
         } finally {

@@ -23,6 +23,7 @@ use function KitgenixDocumentManager\Core\kitgenix_document_manager_is_versionin
 use function KitgenixDocumentManager\Core\kitgenix_document_manager_get_settings;
 use function KitgenixDocumentManager\Core\kitgenix_document_manager_local_datetime_to_gmt;
 use function KitgenixDocumentManager\Core\kitgenix_document_manager_normalize_visibility;
+use function KitgenixDocumentManager\Core\kitgenix_document_manager_display_filename;
 use function KitgenixDocumentManager\Core\kitgenix_document_manager_sanitize_roles;
 use function KitgenixDocumentManager\Core\kitgenix_document_manager_sanitize_user_ids;
 use function KitgenixDocumentManager\Core\kitgenix_document_manager_stable_url;
@@ -195,7 +196,7 @@ final class Document_Metabox {
         if ( $current_id > 0 ) {
             $path = get_attached_file( $current_id );
             $path = is_string( $path ) ? $path : '';
-            $name = $path ? wp_basename( $path ) : '';
+            $name = $path ? kitgenix_document_manager_display_filename( $path ) : '';
 
             $bytes = ( $path && file_exists( $path ) ) ? @filesize( $path ) : false;
             $size_str = ( $bytes !== false ) ? size_format( (int) $bytes, 2 ) : '';
@@ -265,7 +266,7 @@ final class Document_Metabox {
                 }
                 $p = get_attached_file( (int) $vid );
                 $p = is_string( $p ) ? $p : '';
-                $n = $p ? wp_basename( $p ) : (string) $vid;
+                $n = $p ? kitgenix_document_manager_display_filename( $p ) : (string) $vid;
                 $d = get_post_time( get_option( 'date_format' ), false, $att, true );
                 $version_meta = kitgenix_document_manager_get_version_meta( $post_id, (int) $vid );
                 $uploaded_by  = kitgenix_document_manager_get_version_uploaded_by( (int) $vid );

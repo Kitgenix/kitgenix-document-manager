@@ -34,6 +34,7 @@ use function KitgenixDocumentManager\Core\kitgenix_document_manager_get_document
 use function KitgenixDocumentManager\Core\kitgenix_document_manager_revoke_document_share_link;
 use function KitgenixDocumentManager\Core\kitgenix_document_manager_regenerate_document_share_secret;
 use function KitgenixDocumentManager\Core\kitgenix_document_manager_get_document_lifecycle_state;
+use function KitgenixDocumentManager\Core\kitgenix_document_manager_display_filename;
 
 final class Settings_UI {
 
@@ -1033,7 +1034,7 @@ final class Settings_UI {
             if ( $current_id > 0 ) {
                 $path = get_attached_file( $current_id );
                 $path = is_string( $path ) ? $path : '';
-                $file_label2 = $path ? wp_basename( $path ) : (string) $current_id;
+                $file_label2 = $path ? kitgenix_document_manager_display_filename( $path ) : (string) $current_id;
 
                 if ( $path && file_exists( $path ) ) {
                     $bytes = @filesize( $path );
@@ -1066,7 +1067,7 @@ final class Settings_UI {
 
                     $v_path = get_attached_file( $vid );
                     $v_path = is_string( $v_path ) ? $v_path : '';
-                    $v_name = $v_path ? wp_basename( $v_path ) : (string) $vid;
+                    $v_name = $v_path ? kitgenix_document_manager_display_filename( $v_path ) : (string) $vid;
                     $v_size = '';
                     if ( $v_path && file_exists( $v_path ) ) {
                         $v_bytes = @filesize( $v_path );
@@ -1939,6 +1940,33 @@ final class Settings_UI {
         echo '</div>';
 
         echo '</div></div>';
+
+        // Document library (searchable directory of everything the visitor can access).
+        $library_shortcode = '[kitgenix_document_manager_library]';
+
+        echo '<div class="kitgenix-card">'
+            . '<div class="kitgenix-card-head">'
+            . '<div class="kitgenix-card-head-main">'
+            . '<span class="kitgenix-card-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="8.5" cy="8.5" r="4.75" stroke="currentColor" stroke-width="1.3"></circle><path d="m12 12 4.5 4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg></span>'
+            . '<div class="kitgenix-card-head-text"><h3>' . esc_html__( 'Document Library', 'kitgenix-document-manager' ) . '</h3><p>' . esc_html__( 'A searchable, filterable directory of every live document the current visitor is allowed to access. Restricted documents, and categories that only contain them, are never shown.', 'kitgenix-document-manager' ) . '</p></div>'
+            . '</div>'
+            . '</div>'
+            . '<div class="kitgenix-card-body">'
+            . '<div class="kitgenix-settings-group">'
+            . '<div class="kitgenix-setting-row kitgenix-setting-row-stacked">'
+            . '<div class="kitgenix-setting-row-label">'
+            . '<label for="kitgenix_dm_library_output">' . esc_html__( 'Shortcode', 'kitgenix-document-manager' ) . '</label>'
+            . '<p class="kitgenix-setting-row-desc">' . esc_html__( 'Optional attributes: category="slug-a,slug-b", per_page="12", columns="4", orderby="title|newest|updated", show_search, show_category_filter, show_type_filter, show_sort (yes/no), empty_message, plus any card attribute such as button_label.', 'kitgenix-document-manager' ) . '</p>'
+            . '</div>'
+            . '<div class="kitgenix-setting-row-control">'
+            . '<input id="kitgenix_dm_library_output" type="text" class="regular-text code" readonly value="' . esc_attr( $library_shortcode ) . '" />'
+            . '<div class="kitgenix-button-group">'
+            . '<a href="#" class="button" data-default-label="' . esc_attr__( 'Copy shortcode', 'kitgenix-document-manager' ) . '" data-copied-label="' . esc_attr__( 'Copied', 'kitgenix-document-manager' ) . '" data-kitgenix-copy="' . esc_attr( $library_shortcode ) . '">' . esc_html__( 'Copy shortcode', 'kitgenix-document-manager' ) . '</a>'
+            . '</div>'
+            . '</div>'
+            . '</div>'
+            . '</div>'
+            . '</div></div>';
     }
 
     public static function handle_document_save(): void {

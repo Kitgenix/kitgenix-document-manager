@@ -8,6 +8,16 @@ final class Endpoint {
     public const QUERY_VAR = 'kitgenix_document_manager_slug';
     public const BASE      = 'kitgenix-document-manager';
 
+    /**
+     * Window, in seconds, during which repeat countable requests for the same
+     * document from the same visitor are treated as one view/download rather
+     * than being counted again.
+     */
+    private const COUNT_DEDUPE_WINDOW = 1800; // 30 minutes.
+
+    /** Cookie name prefix used for the per-document use-count session marker. */
+    private const SESSION_COOKIE_PREFIX = 'kitgenix_dm_seen_';
+
     public static function init(): void {
         add_action( 'init', [ __CLASS__, 'add_rewrite_rules' ] );
         add_filter( 'query_vars', [ __CLASS__, 'add_query_var' ] );
@@ -113,7 +123,7 @@ final class Endpoint {
         $mode = (string) ( $settings['serving_mode'] ?? 'attachment' );
         $requested_disposition = ( $mode === 'inline' ) ? 'inline' : 'attachment';
 
-        $filename = wp_basename( $filepath );
+        $filename = kitgenix_document_manager_display_filename( $filepath );
         // MIME detection order:
         // 1) WordPress smart detection (extension + file inspection)
         // 2) Stored attachment mime type
@@ -265,6 +275,18 @@ final class Endpoint {
 
         $event_type = ( $disposition === 'inline' ) ? 'view' : 'download';
 
+        // A request only represents a genuine new view/download if it is a full
+        // (200) response, or a range request for the *first* chunk (start === 0)
+        // of a fresh transfer. Every later 206 chunk of the same transfer (as
+        // issued by in-browser PDF viewers, media players, and download
+        // managers that resume) must not inflate counts or burn signed-link uses.
+        // This must be decided - and any dedupe cookie sent - before any body
+        // output begins, since headers (including Set-Cookie) can't be sent
+        // once streaming has started below.
+        $range_start  = ( is_array( $range ) && ! empty( $range['satisfiable'] ) ) ? (int) $range['start'] : 0;
+        $is_countable = ( $range_start === 0 );
+        $should_count = $is_countable && self::claim_countable_session( $document_id, $event_type );
+
         // Clean output buffers before streaming.
         while ( ob_get_level() ) {
             ob_end_clean();
@@ -280,17 +302,19 @@ final class Endpoint {
             }
         }
 
-        if ( ! empty( $access['is_signed_request'] ) ) {
-            kitgenix_document_manager_increment_document_share_use_count( $document_id );
-        }
+        if ( $should_count ) {
+            if ( ! empty( $access['is_signed_request'] ) ) {
+                kitgenix_document_manager_increment_document_share_use_count( $document_id );
+            }
 
-        kitgenix_document_manager_record_document_analytics_event(
-            $document_id,
-            $event_type,
-            [
-                'signed' => ! empty( $access['is_signed_request'] ),
-            ]
-        );
+            kitgenix_document_manager_record_document_analytics_event(
+                $document_id,
+                $event_type,
+                [
+                    'signed' => ! empty( $access['is_signed_request'] ),
+                ]
+            );
+        }
 
         Lifecycle::maybe_record_transition( $document_id );
 
@@ -414,6 +438,86 @@ final class Endpoint {
         }
 
         fclose( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- pairs with the fopen() above.
+    }
+
+    /**
+     * Decide whether the current countable request (a full response, or a
+     * range request starting at byte 0) represents a genuinely new
+     * view/download, and if so, claim it so later requests in the same
+     * session are not counted again.
+     *
+     * Two independent markers are checked and set, since either one failing
+     * (e.g. a client that doesn't send cookies) must not reopen the window:
+     * - A hashed visitor fingerprint kept in a short-lived transient/object
+     *   cache entry (works for any client, cookie-less or not).
+     * - A short-lived, self-verifying session cookie scoped to this document,
+     *   which keeps working across network/IP changes within the window.
+     *
+     * Must be called - and its cookie sent - before any response body output
+     * begins.
+     */
+    private static function claim_countable_session( int $document_id, string $event_type ): bool {
+        $fingerprint    = self::visitor_fingerprint();
+        $transient_key  = 'kdm_seen_' . $document_id . '_' . $event_type . '_' . $fingerprint;
+        $already_seen   = false;
+
+        if ( false !== get_transient( $transient_key ) ) {
+            $already_seen = true;
+        }
+
+        $cookie_name = self::SESSION_COOKIE_PREFIX . $document_id;
+        $expected    = self::session_token( $document_id, $event_type );
+
+        if ( isset( $_COOKIE[ $cookie_name ] ) && hash_equals( $expected, (string) wp_unslash( $_COOKIE[ $cookie_name ] ) ) ) {
+            $already_seen = true;
+        }
+
+        if ( $already_seen ) {
+            return false;
+        }
+
+        set_transient( $transient_key, 1, self::COUNT_DEDUPE_WINDOW );
+
+        if ( ! headers_sent() ) {
+            // phpcs:ignore WordPress.VIP.SessionFunctionsUsage.session_vars, WordPress.Security.CookieSending -- short-lived, self-verifying (HMAC) dedupe marker; carries no identity or session data.
+            setcookie(
+                $cookie_name,
+                $expected,
+                [
+                    'expires'  => time() + self::COUNT_DEDUPE_WINDOW,
+                    'path'     => '/',
+                    'secure'   => is_ssl(),
+                    'httponly' => true,
+                    'samesite' => 'Lax',
+                ]
+            );
+        }
+
+        return true;
+    }
+
+    /**
+     * A hashed, non-reversible fingerprint of the current visitor, used only
+     * to dedupe repeat countable requests within the window - never stored
+     * raw, and never used for access control.
+     */
+    private static function visitor_fingerprint(): string {
+        $ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( (string) $_SERVER['REMOTE_ADDR'] ) ) : '';
+        $ua = isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( (string) $_SERVER['HTTP_USER_AGENT'] ) ) : '';
+
+        return substr( hash( 'sha256', $ip . '|' . $ua ), 0, 20 );
+    }
+
+    /**
+     * A self-verifying token for the use-count session cookie: deterministic
+     * for the same document/event within the current dedupe window, so no
+     * server-side storage is needed to validate it, but not guessable or
+     * reusable across documents or events.
+     */
+    private static function session_token( int $document_id, string $event_type ): string {
+        $window = (int) floor( time() / self::COUNT_DEDUPE_WINDOW );
+
+        return hash_hmac( 'sha256', $document_id . '|' . $event_type . '|' . $window, wp_salt( 'auth' ) );
     }
 
     private static function send_404(): void {

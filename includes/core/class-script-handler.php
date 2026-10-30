@@ -40,7 +40,7 @@ final class Script_Handler {
             wp_enqueue_media();
         }
 
-        $ver = defined( 'KITGENIX_DOCUMENT_MANAGER_VERSION' ) ? (string) KITGENIX_DOCUMENT_MANAGER_VERSION : '1.1.1';
+        $ver = defined( 'KITGENIX_DOCUMENT_MANAGER_VERSION' ) ? (string) KITGENIX_DOCUMENT_MANAGER_VERSION : '2.2.0';
 
         $css_file = defined( 'KITGENIX_DOCUMENT_MANAGER_DIR' ) ? (string) KITGENIX_DOCUMENT_MANAGER_DIR . 'assets/css/admin.css' : '';
         $js_file  = defined( 'KITGENIX_DOCUMENT_MANAGER_DIR' ) ? (string) KITGENIX_DOCUMENT_MANAGER_DIR . 'assets/js/admin.js' : '';
@@ -93,7 +93,7 @@ final class Script_Handler {
             return;
         }
 
-        $ver = defined( 'KITGENIX_DOCUMENT_MANAGER_VERSION' ) ? (string) KITGENIX_DOCUMENT_MANAGER_VERSION : '1.1.1';
+        $ver = defined( 'KITGENIX_DOCUMENT_MANAGER_VERSION' ) ? (string) KITGENIX_DOCUMENT_MANAGER_VERSION : '2.2.0';
 
         $css_file = defined( 'KITGENIX_DOCUMENT_MANAGER_DIR' ) ? (string) KITGENIX_DOCUMENT_MANAGER_DIR . 'assets/css/public.css' : '';
         $css_ver  = ( $css_file && file_exists( $css_file ) ) ? (string) filemtime( $css_file ) : $ver;
@@ -110,6 +110,10 @@ final class Script_Handler {
             global $post;
             if ( $post instanceof \WP_Post && has_shortcode( (string) $post->post_content, 'kitgenix_document_manager_document' ) ) {
                 wp_enqueue_style( 'kitgenix-document-manager-public' );
+            }
+            if ( $post instanceof \WP_Post && has_shortcode( (string) $post->post_content, Library::SHORTCODE ) ) {
+                wp_enqueue_style( 'kitgenix-document-manager-public' );
+                Library::ensure_public_script();
             }
         }
     }

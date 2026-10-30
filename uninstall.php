@@ -14,6 +14,7 @@ $kitgenix_dm_delete_data = ! empty( $kitgenix_dm_settings['delete_data_on_uninst
 delete_option( $kitgenix_dm_opt_name );
 delete_option( 'kitgenix_document_manager_event_log' );
 delete_option( 'kitgenix_document_manager_db_version' );
+delete_option( 'kitgenix_document_manager_filename_migration' );
 
 delete_transient( 'kitgenix_document_manager_site_health' );
 

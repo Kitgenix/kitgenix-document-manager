@@ -2,22 +2,24 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Kitgenix Document Manager 2.1.0\n"
+"Project-Id-Version: Kitgenix Document Manager 2.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/kitgenix-document-manager\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-13T09:29:50+00:00\n"
+"POT-Creation-Date: 2026-10-30T10:25:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: kitgenix-document-manager\n"
 
 #. Plugin Name of the plugin
 #: kitgenix-document-manager.php
-#: includes/admin/class-settings-ui.php:253
-#: includes/admin/class-site-health.php:56
+#: includes/admin/class-settings-ui.php:254
+#: includes/admin/class-site-health.php:38
+#: includes/admin/class-site-health.php:63
+#: includes/admin/class-site-health.php:110
 msgid "Kitgenix Document Manager"
 msgstr ""
 
@@ -45,103 +47,104 @@ msgstr ""
 msgid "https://kitgenix.com/"
 msgstr ""
 
-#: includes/admin/class-admin-columns.php:26
+#: includes/admin/class-admin-columns.php:27
 msgid "Stable Link"
 msgstr ""
 
-#: includes/admin/class-admin-columns.php:27
+#: includes/admin/class-admin-columns.php:28
 msgid "Current Version"
 msgstr ""
 
-#: includes/admin/class-admin-columns.php:28
+#: includes/admin/class-admin-columns.php:29
 msgid "File"
 msgstr ""
 
-#: includes/admin/class-admin-columns.php:29
-#: includes/admin/class-document-metabox.php:55
-#: includes/admin/class-document-metabox.php:84
-#: includes/admin/class-settings-ui.php:1001
-#: includes/admin/class-settings-ui.php:1246
-#: includes/admin/class-settings-ui.php:1393
+#: includes/admin/class-admin-columns.php:30
+#: includes/admin/class-document-metabox.php:56
+#: includes/admin/class-document-metabox.php:85
+#: includes/admin/class-settings-ui.php:1002
+#: includes/admin/class-settings-ui.php:1247
+#: includes/admin/class-settings-ui.php:1394
 msgid "Visibility"
 msgstr ""
 
-#: includes/admin/class-admin-columns.php:30
-#: includes/admin/class-settings-ui.php:1002
-#: includes/admin/class-settings-ui.php:2691
-#: includes/admin/class-settings-ui.php:2852
+#: includes/admin/class-admin-columns.php:31
+#: includes/admin/class-settings-ui.php:1003
+#: includes/admin/class-settings-ui.php:2719
+#: includes/admin/class-settings-ui.php:2880
 msgid "Actions"
 msgstr ""
 
-#: includes/admin/class-admin-columns.php:53
-#: includes/admin/class-document-metabox.php:191
+#: includes/admin/class-admin-columns.php:54
+#: includes/admin/class-document-metabox.php:192
 msgid "Copy"
 msgstr ""
 
-#: includes/admin/class-admin-columns.php:53
-#: includes/admin/class-document-metabox.php:154
-#: includes/admin/class-document-metabox.php:191
-#: includes/admin/class-settings-ui.php:759
-#: includes/admin/class-settings-ui.php:1150
+#: includes/admin/class-admin-columns.php:54
+#: includes/admin/class-document-metabox.php:155
+#: includes/admin/class-document-metabox.php:192
+#: includes/admin/class-settings-ui.php:760
 #: includes/admin/class-settings-ui.php:1151
 #: includes/admin/class-settings-ui.php:1152
-#: includes/admin/class-settings-ui.php:1934
+#: includes/admin/class-settings-ui.php:1153
+#: includes/admin/class-settings-ui.php:1935
+#: includes/admin/class-settings-ui.php:1964
 msgid "Copied"
 msgstr ""
 
-#: includes/admin/class-admin-columns.php:114
-#: includes/admin/class-document-metabox.php:87
-#: includes/admin/class-settings-ui.php:573
-#: includes/admin/class-settings-ui.php:917
-#: includes/admin/class-settings-ui.php:1250
-#: includes/admin/class-settings-ui.php:1399
-#: includes/admin/class-settings-ui.php:1533
-#: includes/admin/class-settings-ui.php:1616
-#: includes/core/helpers.php:353
-msgid "Private"
-msgstr ""
-
-#: includes/admin/class-admin-columns.php:114
+#: includes/admin/class-admin-columns.php:115
 #: includes/admin/class-document-metabox.php:88
-#: includes/admin/class-settings-ui.php:576
+#: includes/admin/class-settings-ui.php:574
 #: includes/admin/class-settings-ui.php:918
 #: includes/admin/class-settings-ui.php:1251
 #: includes/admin/class-settings-ui.php:1400
 #: includes/admin/class-settings-ui.php:1534
 #: includes/admin/class-settings-ui.php:1617
+#: includes/core/helpers.php:353
+msgid "Private"
+msgstr ""
+
+#: includes/admin/class-admin-columns.php:115
+#: includes/admin/class-document-metabox.php:89
+#: includes/admin/class-settings-ui.php:577
+#: includes/admin/class-settings-ui.php:919
+#: includes/admin/class-settings-ui.php:1252
+#: includes/admin/class-settings-ui.php:1401
+#: includes/admin/class-settings-ui.php:1535
+#: includes/admin/class-settings-ui.php:1618
 #: includes/core/helpers.php:356
 msgid "Restricted"
 msgstr ""
 
-#: includes/admin/class-admin-columns.php:114
-#: includes/admin/class-document-metabox.php:86
-#: includes/admin/class-settings-ui.php:579
-#: includes/admin/class-settings-ui.php:916
-#: includes/admin/class-settings-ui.php:1249
-#: includes/admin/class-settings-ui.php:1398
-#: includes/admin/class-settings-ui.php:1532
-#: includes/admin/class-settings-ui.php:1615
+#: includes/admin/class-admin-columns.php:115
+#: includes/admin/class-document-metabox.php:87
+#: includes/admin/class-settings-ui.php:580
+#: includes/admin/class-settings-ui.php:917
+#: includes/admin/class-settings-ui.php:1250
+#: includes/admin/class-settings-ui.php:1399
+#: includes/admin/class-settings-ui.php:1533
+#: includes/admin/class-settings-ui.php:1616
 msgid "Public"
 msgstr ""
 
-#: includes/admin/class-admin-columns.php:134
-#: includes/admin/class-settings-ui.php:1184
-#: includes/admin/class-settings-ui.php:2707
-#: includes/admin/class-settings-ui.php:2883
+#: includes/admin/class-admin-columns.php:135
+#: includes/admin/class-settings-ui.php:1185
+#: includes/admin/class-settings-ui.php:2735
+#: includes/admin/class-settings-ui.php:2911
 msgid "Edit"
 msgstr ""
 
-#: includes/admin/class-admin-columns.php:137
-#: includes/admin/class-admin-columns.php:160
-#: includes/admin/class-document-metabox.php:242
+#: includes/admin/class-admin-columns.php:138
+#: includes/admin/class-admin-columns.php:161
+#: includes/admin/class-document-metabox.php:243
 msgid "Replace File"
 msgstr ""
 
-#: includes/admin/class-admin-columns.php:140
+#: includes/admin/class-admin-columns.php:141
 msgid "View Link"
 msgstr ""
 
-#: includes/admin/class-admin-columns.php:145
+#: includes/admin/class-admin-columns.php:146
 msgid "Open Share Link"
 msgstr ""
 
@@ -155,275 +158,275 @@ msgstr ""
 msgid "These file extensions are not supported and were not saved: %s. Only extensions the plugin can safely verify (document/spreadsheet/presentation/text types) are allowed."
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:46
+#: includes/admin/class-document-metabox.php:47
 msgid "Document File"
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:91
+#: includes/admin/class-document-metabox.php:92
 msgid "Allowed roles"
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:102
+#: includes/admin/class-document-metabox.php:103
 msgid "Required capability"
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:105
+#: includes/admin/class-document-metabox.php:106
 msgid "Allowed user IDs"
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:108
-#: includes/admin/class-settings-ui.php:727
+#: includes/admin/class-document-metabox.php:109
+#: includes/admin/class-settings-ui.php:728
 msgid "Signed share link expiry"
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:113
+#: includes/admin/class-document-metabox.php:114
 msgid "Maximum uses (0 = unlimited)"
 msgstr ""
 
 #. translators: %s: number of times the current signed link has been used
-#: includes/admin/class-document-metabox.php:118
+#: includes/admin/class-document-metabox.php:119
 #, php-format
 msgid "Used so far: %s."
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:123
-#: includes/admin/class-settings-ui.php:778
+#: includes/admin/class-document-metabox.php:124
+#: includes/admin/class-settings-ui.php:779
 msgid "Available from"
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:126
-#: includes/admin/class-settings-ui.php:788
+#: includes/admin/class-document-metabox.php:127
+#: includes/admin/class-settings-ui.php:789
 msgid "Archive at"
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:129
-#: includes/admin/class-settings-ui.php:798
+#: includes/admin/class-document-metabox.php:130
+#: includes/admin/class-settings-ui.php:799
 msgid "Expire at"
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:134
-#: includes/admin/class-settings-ui.php:1281
-#: includes/admin/class-settings-ui.php:1434
+#: includes/admin/class-document-metabox.php:135
+#: includes/admin/class-settings-ui.php:1282
+#: includes/admin/class-settings-ui.php:1435
 msgid "Keep version history"
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:149
-#: includes/admin/class-settings-ui.php:753
+#: includes/admin/class-document-metabox.php:150
+#: includes/admin/class-settings-ui.php:754
 msgid "Signed share URL"
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:154
-#: includes/admin/class-settings-ui.php:759
-#: includes/admin/class-settings-ui.php:1151
+#: includes/admin/class-document-metabox.php:155
+#: includes/admin/class-settings-ui.php:760
+#: includes/admin/class-settings-ui.php:1152
 msgid "Copy share link"
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:155
+#: includes/admin/class-document-metabox.php:156
 msgid "Revoke the current share link?"
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:155
+#: includes/admin/class-document-metabox.php:156
 msgid "Revoke"
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:156
+#: includes/admin/class-document-metabox.php:157
 msgid "Regenerate the signing secret? All previously issued links stop working immediately."
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:156
-#: includes/admin/class-settings-ui.php:762
+#: includes/admin/class-document-metabox.php:157
+#: includes/admin/class-settings-ui.php:763
 msgid "Regenerate"
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:160
+#: includes/admin/class-document-metabox.php:161
 msgid "Private documents require login. Restricted documents can also be limited by role, capability, user ID, share link, and schedule."
 msgstr ""
 
 #. translators: %s: current schedule status label.
-#: includes/admin/class-document-metabox.php:164
+#: includes/admin/class-document-metabox.php:165
 #, php-format
 msgid "Current schedule status: %s"
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:165
-#: includes/admin/class-settings-ui.php:598
-#: includes/admin/class-settings-ui.php:649
-#: includes/admin/class-settings-ui.php:774
+#: includes/admin/class-document-metabox.php:166
+#: includes/admin/class-settings-ui.php:599
+#: includes/admin/class-settings-ui.php:650
+#: includes/admin/class-settings-ui.php:775
 #: includes/core/helpers.php:278
 #: kitgenix-document-manager.php:511
 msgid "Active"
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:174
+#: includes/admin/class-document-metabox.php:175
 msgid "You do not have permission to manage documents."
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:189
+#: includes/admin/class-document-metabox.php:190
 msgid "Stable Link:"
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:206
+#: includes/admin/class-document-metabox.php:207
 msgid "Current file"
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:215
+#: includes/admin/class-document-metabox.php:216
 msgid "Download Current File"
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:218
+#: includes/admin/class-document-metabox.php:219
 msgid "No file uploaded yet. Upload an initial file below."
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:242
+#: includes/admin/class-document-metabox.php:243
 msgid "Upload File"
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:253
-#: includes/admin/class-settings-ui.php:1304
-#: includes/admin/class-settings-ui.php:1466
+#: includes/admin/class-document-metabox.php:254
+#: includes/admin/class-settings-ui.php:1305
+#: includes/admin/class-settings-ui.php:1467
 msgid "Version label (optional)"
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:254
-#: includes/admin/class-settings-ui.php:1470
+#: includes/admin/class-document-metabox.php:255
+#: includes/admin/class-settings-ui.php:1471
 msgid "e.g. 2024 policy update"
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:259
+#: includes/admin/class-document-metabox.php:260
 msgid "Version history"
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:272
+#: includes/admin/class-document-metabox.php:273
 msgid "current"
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:378
-#: includes/admin/class-document-metabox.php:411
+#: includes/admin/class-document-metabox.php:379
+#: includes/admin/class-document-metabox.php:412
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:382
-#: includes/admin/class-document-metabox.php:415
-#: includes/admin/class-settings-ui.php:2494
-#: includes/admin/class-settings-ui.php:2549
+#: includes/admin/class-document-metabox.php:383
+#: includes/admin/class-document-metabox.php:416
+#: includes/admin/class-settings-ui.php:2522
+#: includes/admin/class-settings-ui.php:2577
 msgid "Invalid request."
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:387
-#: includes/admin/class-document-metabox.php:420
-#: includes/admin/class-settings-ui.php:2032
-#: includes/admin/class-settings-ui.php:2499
-#: includes/admin/class-settings-ui.php:2554
-#: includes/admin/class-settings-ui.php:2607
-#: includes/admin/class-settings-ui.php:2612
-#: includes/admin/class-settings-ui.php:3060
+#: includes/admin/class-document-metabox.php:388
+#: includes/admin/class-document-metabox.php:421
+#: includes/admin/class-settings-ui.php:2060
+#: includes/admin/class-settings-ui.php:2527
+#: includes/admin/class-settings-ui.php:2582
+#: includes/admin/class-settings-ui.php:2635
+#: includes/admin/class-settings-ui.php:2640
 #: includes/admin/class-settings-ui.php:3088
+#: includes/admin/class-settings-ui.php:3116
 msgid "Invalid document."
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:395
-#: includes/admin/class-document-metabox.php:428
+#: includes/admin/class-document-metabox.php:396
+#: includes/admin/class-document-metabox.php:429
 msgid "No file uploaded."
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:531
+#: includes/admin/class-document-metabox.php:532
 msgid "File uploaded."
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:532
+#: includes/admin/class-document-metabox.php:533
 msgid "File replaced. Stable link unchanged."
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:533
+#: includes/admin/class-document-metabox.php:534
 msgid "Upload failed. Please check file type and try again."
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:534
+#: includes/admin/class-document-metabox.php:535
 msgid "Replace failed. Please check file type and try again."
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:536
+#: includes/admin/class-document-metabox.php:537
 msgid "Upload failed: you do not have permission to upload documents."
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:537
+#: includes/admin/class-document-metabox.php:538
 msgid "Upload failed: no file was received by the server. Please try again."
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:538
+#: includes/admin/class-document-metabox.php:539
 msgid "Upload failed: the uploads folder is not writable. Contact your host or administrator."
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:539
+#: includes/admin/class-document-metabox.php:540
 msgid "Upload failed: WordPress could not process the file. Check the file and try again."
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:540
+#: includes/admin/class-document-metabox.php:541
 msgid "Upload failed: the file could not be found after processing. Please try again."
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:541
+#: includes/admin/class-document-metabox.php:542
 msgid "Upload failed: this file type is not allowed. Check Settings → Allowed file types."
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:542
+#: includes/admin/class-document-metabox.php:543
 msgid "Upload failed: the file could not be saved to the media library. Please try again."
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:544
+#: includes/admin/class-document-metabox.php:545
 msgid "Replace failed: you do not have permission to upload documents."
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:545
+#: includes/admin/class-document-metabox.php:546
 msgid "Replace failed: no file was received by the server. Please try again."
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:546
+#: includes/admin/class-document-metabox.php:547
 msgid "Replace failed: the uploads folder is not writable. Contact your host or administrator."
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:547
+#: includes/admin/class-document-metabox.php:548
 msgid "Replace failed: WordPress could not process the file. Check the file and try again."
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:548
+#: includes/admin/class-document-metabox.php:549
 msgid "Replace failed: the file could not be found after processing. Please try again."
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:549
+#: includes/admin/class-document-metabox.php:550
 msgid "Replace failed: this file type is not allowed. Check Settings → Allowed file types."
 msgstr ""
 
-#: includes/admin/class-document-metabox.php:550
+#: includes/admin/class-document-metabox.php:551
 msgid "Replace failed: the file could not be saved to the media library. Please try again."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:180
+#: includes/admin/class-settings-ui.php:181
 msgid "Document saved."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:185
+#: includes/admin/class-settings-ui.php:186
 msgid "Document deleted (moved to Trash)."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:190
+#: includes/admin/class-settings-ui.php:191
 msgid "Version restored."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:195
+#: includes/admin/class-settings-ui.php:196
 msgid "Version deleted."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:200
+#: includes/admin/class-settings-ui.php:201
 msgid "Category saved."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:205
+#: includes/admin/class-settings-ui.php:206
 msgid "Category deleted."
 msgstr ""
 
 #. translators: %s is the number of documents created via batch upload
-#: includes/admin/class-settings-ui.php:218
+#: includes/admin/class-settings-ui.php:219
 #, php-format
 msgid "%s document created from batch upload."
 msgid_plural "%s documents created from batch upload."
@@ -431,1167 +434,1184 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s is the number of files that failed during batch upload
-#: includes/admin/class-settings-ui.php:229
+#: includes/admin/class-settings-ui.php:230
 #, php-format
 msgid "%s file could not be imported. Check the allowed file types and try again."
 msgid_plural "%s files could not be imported. Check the allowed file types and try again."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-settings-ui.php:254
-#: includes/admin/class-settings-ui.php:331
+#: includes/admin/class-settings-ui.php:255
+#: includes/admin/class-settings-ui.php:332
 #: kitgenix-document-manager.php:356
 msgid "Document Manager"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:274
+#: includes/admin/class-settings-ui.php:275
 #: kitgenix-document-manager.php:344
 msgid "Sorry, you are not allowed to access this page."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:338
-#: includes/admin/class-settings-ui.php:2851
-#: includes/core/class-shortcode.php:232
+#: includes/admin/class-settings-ui.php:339
+#: includes/admin/class-settings-ui.php:2879
+#: includes/core/class-shortcode.php:131
 msgid "Documents"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:342
-#: includes/admin/class-settings-ui.php:893
+#: includes/admin/class-settings-ui.php:343
+#: includes/admin/class-settings-ui.php:894
 msgid "All Documents"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:342
+#: includes/admin/class-settings-ui.php:343
 msgid "Upload, edit, and manage document downloads"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:346
-#: includes/core/class-cpt.php:88
+#: includes/admin/class-settings-ui.php:347
+#: includes/core/class-cpt.php:94
 msgid "Categories"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:346
+#: includes/admin/class-settings-ui.php:347
 msgid "Group documents into browsable categories"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:350
-#: includes/admin/class-settings-ui.php:1314
-#: includes/admin/class-settings-ui.php:2647
+#: includes/admin/class-settings-ui.php:351
+#: includes/admin/class-settings-ui.php:1315
+#: includes/admin/class-settings-ui.php:2675
 msgid "Versions"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:350
+#: includes/admin/class-settings-ui.php:351
 msgid "Review, restore, or remove document version history"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:354
+#: includes/admin/class-settings-ui.php:355
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:355
+#: includes/admin/class-settings-ui.php:356
 msgid "Frontend"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:356
+#: includes/admin/class-settings-ui.php:357
 msgid "Log"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:357
+#: includes/admin/class-settings-ui.php:358
 msgid "Support"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:362
-#: includes/admin/class-settings-ui.php:365
+#: includes/admin/class-settings-ui.php:363
+#: includes/admin/class-settings-ui.php:366
 msgid "Search settings"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:365
+#: includes/admin/class-settings-ui.php:366
 msgid "Search settings…"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:367
+#: includes/admin/class-settings-ui.php:368
 msgid "Clear search"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:370
+#: includes/admin/class-settings-ui.php:371
 msgid "Toggle color theme"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:374
+#: includes/admin/class-settings-ui.php:375
 msgid "Kitgenix Hub"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:375
+#: includes/admin/class-settings-ui.php:376
 msgid "Toggle navigation"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:419
+#: includes/admin/class-settings-ui.php:420
 msgid "Help and links"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:423
+#: includes/admin/class-settings-ui.php:424
 msgid "Need Help?"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:424
+#: includes/admin/class-settings-ui.php:425
 msgid "Open the documentation for setup guidance or send us a support request if you need help configuring the plugin."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:426
+#: includes/admin/class-settings-ui.php:427
 msgid "Documentation"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:427
+#: includes/admin/class-settings-ui.php:428
 msgid "Request Support"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:428
+#: includes/admin/class-settings-ui.php:429
 #: kitgenix-document-manager.php:595
 msgid "Request a Feature"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:435
+#: includes/admin/class-settings-ui.php:436
 msgid "Visit Our Official Facebook Group"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:436
+#: includes/admin/class-settings-ui.php:437
 msgid "Join the Kitgenix community to ask questions, share feedback, and keep up with product updates."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:438
+#: includes/admin/class-settings-ui.php:439
 msgid "Join Group"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:445
+#: includes/admin/class-settings-ui.php:446
 msgid "Follow Us"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:446
+#: includes/admin/class-settings-ui.php:447
 msgid "Keep up with new releases, tutorials, and product news across our channels."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:493
+#: includes/admin/class-settings-ui.php:494
 msgid "Copy plugin link:"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:499
+#: includes/admin/class-settings-ui.php:500
 msgid "Support Kitgenix"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:500
+#: includes/admin/class-settings-ui.php:501
 msgid "Help us keep building"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:501
+#: includes/admin/class-settings-ui.php:502
 msgid "One person builds and maintains this plugin, permanent links, access rules, versioning, lifecycle scheduling, all of it. A donation turns that into paid time instead of evenings squeezed around something else."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:504
+#: includes/admin/class-settings-ui.php:505
 msgid "Donate with PayPal"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:508
+#: includes/admin/class-settings-ui.php:509
 msgid "Donations are entirely optional. Kitgenix plugins keep working whether you donate or not."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:515
+#: includes/admin/class-settings-ui.php:516
 msgid "Leave a review"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:519
+#: includes/admin/class-settings-ui.php:520
 msgid "Read the docs"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:523
+#: includes/admin/class-settings-ui.php:524
 msgid "Copy plugin link"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:590
+#: includes/admin/class-settings-ui.php:591
 msgid "Set an expiry time to generate a signed share URL that bypasses login until it expires."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:631
+#: includes/admin/class-settings-ui.php:632
 msgid "This signed share link has expired. Update the expiry to generate a fresh URL."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:633
+#: includes/admin/class-settings-ui.php:634
 msgid "Anyone with this signed URL can access the current file until the expiry time."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:664
+#: includes/admin/class-settings-ui.php:665
 msgid "Access preset (optional)"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:665
+#: includes/admin/class-settings-ui.php:666
 msgid "Quickly fills in the visibility and access fields below for a common setup – every field stays editable afterwards, and nothing is saved until you submit the form."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:669
+#: includes/admin/class-settings-ui.php:670
 msgid "– Choose a preset –"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:670
+#: includes/admin/class-settings-ui.php:671
 msgid "Public – anyone can access"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:671
+#: includes/admin/class-settings-ui.php:672
 msgid "Logged-in users – any account"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:672
+#: includes/admin/class-settings-ui.php:673
 msgid "Administrators only"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:679
+#: includes/admin/class-settings-ui.php:680
 msgid "Allowed roles (optional)"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:680
+#: includes/admin/class-settings-ui.php:681
 msgid "Leave empty to use the base visibility rule. Add roles to require one of them for access."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:695
+#: includes/admin/class-settings-ui.php:696
 msgid "Required capability (optional)"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:696
+#: includes/admin/class-settings-ui.php:697
 msgid "Optional WordPress capability. Users with this capability can access the document even if they do not match a listed role."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:705
+#: includes/admin/class-settings-ui.php:706
 msgid "Allowed user IDs (optional)"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:706
+#: includes/admin/class-settings-ui.php:707
 msgid "Comma-separated WordPress user IDs for one-off access grants."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:728
+#: includes/admin/class-settings-ui.php:729
 msgid "Anyone with the generated link can access the current file until this time."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:737
+#: includes/admin/class-settings-ui.php:738
 msgid "Maximum uses (optional)"
 msgstr ""
 
 #. translators: %s: number of times the current signed link has been used to actually access the file
-#: includes/admin/class-settings-ui.php:741
+#: includes/admin/class-settings-ui.php:742
 #, php-format
 msgid "Leave at 0 for unlimited uses. Used so far: %s."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:760
+#: includes/admin/class-settings-ui.php:761
 msgid "Open share link"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:761
+#: includes/admin/class-settings-ui.php:762
 msgid "Revoke the current share link? Anyone with the existing URL will immediately lose access."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:761
+#: includes/admin/class-settings-ui.php:762
 msgid "Revoke link"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:762
+#: includes/admin/class-settings-ui.php:763
 msgid "Regenerate the signing secret? Every previously issued link (even unexpired ones) will stop working immediately."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:779
+#: includes/admin/class-settings-ui.php:780
 msgid "Leave empty to make the document available immediately."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:789
+#: includes/admin/class-settings-ui.php:790
 msgid "Archived documents stay in WordPress but stop appearing on the frontend."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:799
+#: includes/admin/class-settings-ui.php:800
 msgid "Expired documents return a gone response and stop serving through the stable link."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:807
+#: includes/admin/class-settings-ui.php:808
 msgid "Schedule status"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:824
-#: includes/admin/class-settings-ui.php:858
+#: includes/admin/class-settings-ui.php:825
+#: includes/admin/class-settings-ui.php:859
 msgid "No activity yet"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:852
+#: includes/admin/class-settings-ui.php:853
 msgid "Analytics"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:854
+#: includes/admin/class-settings-ui.php:855
 msgid "Total views:"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:855
+#: includes/admin/class-settings-ui.php:856
 msgid "Total downloads:"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:856
+#: includes/admin/class-settings-ui.php:857
 msgid "Last 30 days:"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:856
 #: includes/admin/class-settings-ui.php:857
+#: includes/admin/class-settings-ui.php:858
 msgid "views"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:856
 #: includes/admin/class-settings-ui.php:857
+#: includes/admin/class-settings-ui.php:858
 msgid "downloads"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:857
+#: includes/admin/class-settings-ui.php:858
 msgid "Signed-share access:"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:858
+#: includes/admin/class-settings-ui.php:859
 msgid "Last access:"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:893
+#: includes/admin/class-settings-ui.php:894
 msgid "Search, copy stable links, and replace files."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:899
+#: includes/admin/class-settings-ui.php:900
+#: includes/core/class-library.php:451
 msgid "Search documents"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:900
+#: includes/admin/class-settings-ui.php:901
 msgid "Search documents…"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:903
+#: includes/admin/class-settings-ui.php:904
 msgid "Filter by status"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:905
+#: includes/admin/class-settings-ui.php:906
 msgid "All statuses"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:906
+#: includes/admin/class-settings-ui.php:907
 #: includes/core/helpers.php:359
 msgid "Live"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:907
+#: includes/admin/class-settings-ui.php:908
 #: includes/core/helpers.php:284
 #: includes/core/helpers.php:338
 msgid "Scheduled"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:908
+#: includes/admin/class-settings-ui.php:909
 msgid "Restricted / Private"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:909
+#: includes/admin/class-settings-ui.php:910
 #: includes/core/helpers.php:294
 #: includes/core/helpers.php:341
 msgid "Archived"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:910
+#: includes/admin/class-settings-ui.php:911
 #: includes/core/helpers.php:289
 #: includes/core/helpers.php:344
 msgid "Expired"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:911
+#: includes/admin/class-settings-ui.php:912
 #: includes/core/helpers.php:323
 #: includes/core/helpers.php:332
 msgid "Unavailable"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:913
+#: includes/admin/class-settings-ui.php:914
 msgid "Filter by visibility"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:915
+#: includes/admin/class-settings-ui.php:916
 msgid "All visibility"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:920
+#: includes/admin/class-settings-ui.php:921
 msgid "Filter by file type"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:922
+#: includes/admin/class-settings-ui.php:923
 msgid "All file types"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:930
+#: includes/admin/class-settings-ui.php:931
 msgid "Clear"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:951
+#: includes/admin/class-settings-ui.php:952
 msgid "No documents yet"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:952
+#: includes/admin/class-settings-ui.php:953
 msgid "No documents yet. Add your first one below."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:963
+#: includes/admin/class-settings-ui.php:964
 msgid "Bulk action"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:965
+#: includes/admin/class-settings-ui.php:966
 msgid "Bulk actions"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:966
+#: includes/admin/class-settings-ui.php:967
 msgid "Set visibility to Public"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:967
+#: includes/admin/class-settings-ui.php:968
 msgid "Set visibility to Private"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:968
+#: includes/admin/class-settings-ui.php:969
 msgid "Set visibility to Restricted"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:969
+#: includes/admin/class-settings-ui.php:970
 msgid "Assign category"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:970
+#: includes/admin/class-settings-ui.php:971
 msgid "Clear category"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:971
+#: includes/admin/class-settings-ui.php:972
 msgid "Archive now"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:972
+#: includes/admin/class-settings-ui.php:973
 msgid "Clear lifecycle schedule"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:973
+#: includes/admin/class-settings-ui.php:974
 msgid "Move to Trash"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:980
+#: includes/admin/class-settings-ui.php:981
 msgid "Choose category"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:988
+#: includes/admin/class-settings-ui.php:989
+#: includes/core/class-library.php:496
 msgid "Apply"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:991
+#: includes/admin/class-settings-ui.php:992
 msgid "No documents selected."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:998
+#: includes/admin/class-settings-ui.php:999
 msgid "Select all documents"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:999
-#: includes/admin/class-settings-ui.php:1219
-#: includes/admin/class-settings-ui.php:1364
-#: includes/admin/class-settings-ui.php:2766
-#: includes/admin/class-settings-ui.php:2849
-#: includes/admin/class-settings-ui.php:2910
+#: includes/admin/class-settings-ui.php:1000
+#: includes/admin/class-settings-ui.php:1220
+#: includes/admin/class-settings-ui.php:1365
+#: includes/admin/class-settings-ui.php:2794
+#: includes/admin/class-settings-ui.php:2877
+#: includes/admin/class-settings-ui.php:2938
 msgid "Name"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1000
-#: includes/admin/class-settings-ui.php:1261
-#: includes/admin/class-settings-ui.php:1411
-#: includes/admin/class-settings-ui.php:3527
+#: includes/admin/class-settings-ui.php:1001
+#: includes/admin/class-settings-ui.php:1262
+#: includes/admin/class-settings-ui.php:1412
+#: includes/admin/class-settings-ui.php:3555
+#: includes/core/class-library.php:458
 msgid "Category"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1149
+#: includes/admin/class-settings-ui.php:1150
 msgid "Open link"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1150
+#: includes/admin/class-settings-ui.php:1151
 msgid "Copy link"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1152
-#: includes/admin/class-settings-ui.php:1934
+#: includes/admin/class-settings-ui.php:1153
+#: includes/admin/class-settings-ui.php:1935
+#: includes/admin/class-settings-ui.php:1964
 msgid "Copy shortcode"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1185
+#: includes/admin/class-settings-ui.php:1186
 msgid "Move this document to the Trash?"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1185
-#: includes/admin/class-settings-ui.php:1331
-#: includes/admin/class-settings-ui.php:2884
+#: includes/admin/class-settings-ui.php:1186
+#: includes/admin/class-settings-ui.php:1332
+#: includes/admin/class-settings-ui.php:2912
 msgid "Delete"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1194
+#: includes/admin/class-settings-ui.php:1195
 msgid "No documents match your search."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1205
-#: includes/admin/class-settings-ui.php:1351
+#: includes/admin/class-settings-ui.php:1206
+#: includes/admin/class-settings-ui.php:1352
 #: includes/core/class-cpt.php:30
 msgid "Edit Document"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1206
-#: includes/admin/class-settings-ui.php:2897
+#: includes/admin/class-settings-ui.php:1207
+#: includes/admin/class-settings-ui.php:2925
 msgid "Close"
-msgstr ""
-
-#: includes/admin/class-settings-ui.php:1227
-#: includes/admin/class-settings-ui.php:1372
-msgid "Slug"
 msgstr ""
 
 #: includes/admin/class-settings-ui.php:1228
 #: includes/admin/class-settings-ui.php:1373
+msgid "Slug"
+msgstr ""
+
+#: includes/admin/class-settings-ui.php:1229
+#: includes/admin/class-settings-ui.php:1374
 msgid "Leave blank to auto-generate. You can change it later."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1231
-#: includes/admin/class-settings-ui.php:1377
-#: includes/admin/class-settings-ui.php:2775
-#: includes/admin/class-settings-ui.php:2919
+#: includes/admin/class-settings-ui.php:1232
+#: includes/admin/class-settings-ui.php:1378
+#: includes/admin/class-settings-ui.php:2803
+#: includes/admin/class-settings-ui.php:2947
 msgid "Auto-generated from name"
-msgstr ""
-
-#: includes/admin/class-settings-ui.php:1237
-#: includes/admin/class-settings-ui.php:1383
-msgid "Description (optional)"
 msgstr ""
 
 #: includes/admin/class-settings-ui.php:1238
 #: includes/admin/class-settings-ui.php:1384
+msgid "Description (optional)"
+msgstr ""
+
+#: includes/admin/class-settings-ui.php:1239
+#: includes/admin/class-settings-ui.php:1385
 msgid "Shown on the frontend document card when enabled in the Frontend tab."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1268
-#: includes/admin/class-settings-ui.php:1420
-#: includes/admin/class-settings-ui.php:1547
+#: includes/admin/class-settings-ui.php:1269
+#: includes/admin/class-settings-ui.php:1421
+#: includes/admin/class-settings-ui.php:1548
 msgid "– No category –"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1291
-#: includes/admin/class-settings-ui.php:1447
+#: includes/admin/class-settings-ui.php:1292
+#: includes/admin/class-settings-ui.php:1448
 msgid "Replace file (optional)"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1296
-#: includes/admin/class-settings-ui.php:1457
+#: includes/admin/class-settings-ui.php:1297
+#: includes/admin/class-settings-ui.php:1458
 msgid "Select from Media Library"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1305
+#: includes/admin/class-settings-ui.php:1306
 msgid "Only used if you upload/select a replacement file above."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1315
+#: includes/admin/class-settings-ui.php:1316
 msgid "When version history is enabled, previous files are listed here. You can restore or delete older versions."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1319
-#: includes/admin/class-settings-ui.php:2708
+#: includes/admin/class-settings-ui.php:1320
+#: includes/admin/class-settings-ui.php:2736
 msgid "Delete all old versions"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1333
-#: includes/admin/class-settings-ui.php:1486
-#: includes/admin/class-settings-ui.php:2812
-#: includes/admin/class-settings-ui.php:2946
+#: includes/admin/class-settings-ui.php:1334
+#: includes/admin/class-settings-ui.php:1487
+#: includes/admin/class-settings-ui.php:2840
+#: includes/admin/class-settings-ui.php:2974
 msgid "Cancel"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1334
-#: includes/admin/class-settings-ui.php:2947
+#: includes/admin/class-settings-ui.php:1335
+#: includes/admin/class-settings-ui.php:2975
 msgid "Save Changes"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1351
-#: includes/admin/class-settings-ui.php:1482
+#: includes/admin/class-settings-ui.php:1352
+#: includes/admin/class-settings-ui.php:1483
 msgid "Add Document"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1394
+#: includes/admin/class-settings-ui.php:1395
 msgid "Public is open, Private requires login, and Restricted applies the grant rules below."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1412
+#: includes/admin/class-settings-ui.php:1413
 msgid "Use categories to group documents (e.g. Policies, Guides, Forms)."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1435
+#: includes/admin/class-settings-ui.php:1436
 msgid "When enabled, replacements keep previous versions in the history."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1447
+#: includes/admin/class-settings-ui.php:1448
 msgid "Upload file"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1451
+#: includes/admin/class-settings-ui.php:1452
 msgid "Allowed types are controlled in Settings."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1467
+#: includes/admin/class-settings-ui.php:1468
 msgid "Only used if you upload/select a replacement file above. Shown in the Versions list."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1482
+#: includes/admin/class-settings-ui.php:1483
 msgid "Update Document"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1496
+#: includes/admin/class-settings-ui.php:1497
 msgid "Batch Upload"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1496
+#: includes/admin/class-settings-ui.php:1497
 msgid "Drop multiple files to create one document per file with shared visibility, category, and versioning defaults."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1506
+#: includes/admin/class-settings-ui.php:1507
 msgid "Drop files here"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1507
+#: includes/admin/class-settings-ui.php:1508
 msgid "or click to browse for multiple files at once."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1514
+#: includes/admin/class-settings-ui.php:1515
 msgid "Files"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1515
+#: includes/admin/class-settings-ui.php:1516
 msgid "Each uploaded file becomes a new document and uses its filename as the starting document name."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1529
-#: includes/admin/class-settings-ui.php:1612
+#: includes/admin/class-settings-ui.php:1530
+#: includes/admin/class-settings-ui.php:1613
 msgid "Default visibility"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1540
+#: includes/admin/class-settings-ui.php:1541
 msgid "Default category"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1559
+#: includes/admin/class-settings-ui.php:1560
 msgid "Keep version history for uploaded documents"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1571
+#: includes/admin/class-settings-ui.php:1572
 msgid "Create Documents from Files"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1591
+#: includes/admin/class-settings-ui.php:1592
 msgid "General Settings"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1591
+#: includes/admin/class-settings-ui.php:1592
 msgid "Control uploads, default visibility, and how files are served."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1603
+#: includes/admin/class-settings-ui.php:1604
 msgid "Allowed file extensions"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1604
+#: includes/admin/class-settings-ui.php:1605
 msgid "Comma-separated list (e.g. pdf, docx, xlsx)."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1623
+#: includes/admin/class-settings-ui.php:1624
 msgid "Serving mode"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1626
+#: includes/admin/class-settings-ui.php:1627
 msgid "Download (attachment)"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1627
+#: includes/admin/class-settings-ui.php:1628
 msgid "Inline (browser)"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1633
+#: includes/admin/class-settings-ui.php:1634
 msgid "Keep version history by default"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1644
+#: includes/admin/class-settings-ui.php:1645
 msgid "Delete old versions when history is disabled"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1655
+#: includes/admin/class-settings-ui.php:1656
 msgid "Private document behavior"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1658
+#: includes/admin/class-settings-ui.php:1659
 msgid "Redirect to login"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1659
+#: includes/admin/class-settings-ui.php:1660
 msgid "Return 403 Forbidden"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1665
+#: includes/admin/class-settings-ui.php:1666
 msgid "Delete documents and attachments on uninstall"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1678
+#: includes/admin/class-settings-ui.php:1679
 msgid "Save Settings"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1701
+#: includes/admin/class-settings-ui.php:1702
 msgid "Import / Export"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1701
+#: includes/admin/class-settings-ui.php:1702
 msgid "Move plugin settings and categories between sites. Documents, files, and analytics are never included."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1706
+#: includes/admin/class-settings-ui.php:1707
 msgid "Export settings & categories (.json)"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1715
+#: includes/admin/class-settings-ui.php:1716
 msgid "Import file"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1721
+#: includes/admin/class-settings-ui.php:1722
 msgid "Import settings & categories"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1739
+#: includes/admin/class-settings-ui.php:1740
 msgid "Frontend Card"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1739
+#: includes/admin/class-settings-ui.php:1740
 msgid "These settings control the default output of the document card shortcode."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1751
+#: includes/admin/class-settings-ui.php:1752
 msgid "Button label"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1752
+#: includes/admin/class-settings-ui.php:1753
 msgid "Default label for the “View” button on the card. Can be overridden per shortcode using button_label=\"...\"."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1764
+#: includes/admin/class-settings-ui.php:1765
 msgid "Button style"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1765
+#: includes/admin/class-settings-ui.php:1766
 msgid "Controls the default styling of the card button."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1769
+#: includes/admin/class-settings-ui.php:1770
 msgid "Outline"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1770
+#: includes/admin/class-settings-ui.php:1771
 msgid "Solid"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1776
+#: includes/admin/class-settings-ui.php:1777
 msgid "Open “View” link in a new tab"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1787
+#: includes/admin/class-settings-ui.php:1788
 msgid "Card fields"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1790
+#: includes/admin/class-settings-ui.php:1791
 msgid "Show file type"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1792
+#: includes/admin/class-settings-ui.php:1793
 msgid "Show file size"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1794
+#: includes/admin/class-settings-ui.php:1795
 msgid "Show description (if set on the document)"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1815
+#: includes/admin/class-settings-ui.php:1816
 msgid "Preview image size (px)"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1816
+#: includes/admin/class-settings-ui.php:1817
 msgid "Controls the displayed size of the thumbnail/icon on the card (CSS sizing)."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1824
+#: includes/admin/class-settings-ui.php:1825
 msgid "File type/size alignment"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1827
-msgid "Justify (label left, value right)"
-msgstr ""
-
 #: includes/admin/class-settings-ui.php:1828
-#: includes/admin/class-settings-ui.php:1839
-msgid "Left"
+msgid "Justify (label left, value right)"
 msgstr ""
 
 #: includes/admin/class-settings-ui.php:1829
 #: includes/admin/class-settings-ui.php:1840
-msgid "Center"
+msgid "Left"
 msgstr ""
 
 #: includes/admin/class-settings-ui.php:1830
 #: includes/admin/class-settings-ui.php:1841
+msgid "Center"
+msgstr ""
+
+#: includes/admin/class-settings-ui.php:1831
+#: includes/admin/class-settings-ui.php:1842
 msgid "Right"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1836
+#: includes/admin/class-settings-ui.php:1837
 msgid "Button alignment"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1842
+#: includes/admin/class-settings-ui.php:1843
 msgid "Justify (full width)"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1856
+#: includes/admin/class-settings-ui.php:1857
 msgid "Button colors (optional)"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1857
+#: includes/admin/class-settings-ui.php:1858
 msgid "Enter hex colors like #ffffff. Leave blank to use theme defaults. Useful if solid buttons are hard to read."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1861
+#: includes/admin/class-settings-ui.php:1862
 msgid "Text"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1862
+#: includes/admin/class-settings-ui.php:1863
 msgid "Background"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1863
+#: includes/admin/class-settings-ui.php:1864
 msgid "Border"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1865
+#: includes/admin/class-settings-ui.php:1866
 msgid "Hover text"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1866
+#: includes/admin/class-settings-ui.php:1867
 msgid "Hover background"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1867
+#: includes/admin/class-settings-ui.php:1868
 msgid "Hover border"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1876
+#: includes/admin/class-settings-ui.php:1877
 msgid "Save Frontend Settings"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1890
+#: includes/admin/class-settings-ui.php:1891
 msgid "Shortcode Builder"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1890
+#: includes/admin/class-settings-ui.php:1891
 msgid "Generate a shortcode for a single document or multiple documents inline."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1898
+#: includes/admin/class-settings-ui.php:1899
 msgid "Mode"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1900
+#: includes/admin/class-settings-ui.php:1901
 msgid "Single document"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1901
+#: includes/admin/class-settings-ui.php:1902
 msgid "Multiple documents"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1906
-#: includes/admin/class-settings-ui.php:1917
+#: includes/admin/class-settings-ui.php:1907
+#: includes/admin/class-settings-ui.php:1918
 msgid "Search"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1908
-#: includes/admin/class-settings-ui.php:1919
+#: includes/admin/class-settings-ui.php:1909
+#: includes/admin/class-settings-ui.php:1920
 msgid "Type to search documents..."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1910
+#: includes/admin/class-settings-ui.php:1911
 msgid "Start typing to search."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1921
+#: includes/admin/class-settings-ui.php:1922
 msgid "Start typing to search and tick the documents you want."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1928
+#: includes/admin/class-settings-ui.php:1929
+#: includes/admin/class-settings-ui.php:1958
 msgid "Shortcode"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1929
+#: includes/admin/class-settings-ui.php:1930
 msgid "Tip: You can also override behaviour per shortcode using attributes like slugs, image_size, and button_label."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1946
-#: includes/admin/class-settings-ui.php:2222
-#: includes/admin/class-settings-ui.php:2252
-#: includes/admin/class-settings-ui.php:2369
-#: includes/admin/class-settings-ui.php:2477
-#: includes/admin/class-settings-ui.php:2532
-#: includes/admin/class-settings-ui.php:2592
-#: includes/admin/class-settings-ui.php:2960
-#: includes/admin/class-settings-ui.php:3010
-#: includes/admin/class-settings-ui.php:3047
+#: includes/admin/class-settings-ui.php:1951
+msgid "Document Library"
+msgstr ""
+
+#: includes/admin/class-settings-ui.php:1951
+msgid "A searchable, filterable directory of every live document the current visitor is allowed to access. Restricted documents, and categories that only contain them, are never shown."
+msgstr ""
+
+#: includes/admin/class-settings-ui.php:1959
+msgid "Optional attributes: category=\"slug-a,slug-b\", per_page=\"12\", columns=\"4\", orderby=\"title|newest|updated\", show_search, show_category_filter, show_type_filter, show_sort (yes/no), empty_message, plus any card attribute such as button_label."
+msgstr ""
+
+#: includes/admin/class-settings-ui.php:1974
+#: includes/admin/class-settings-ui.php:2250
+#: includes/admin/class-settings-ui.php:2280
+#: includes/admin/class-settings-ui.php:2397
+#: includes/admin/class-settings-ui.php:2505
+#: includes/admin/class-settings-ui.php:2560
+#: includes/admin/class-settings-ui.php:2620
+#: includes/admin/class-settings-ui.php:2988
+#: includes/admin/class-settings-ui.php:3038
 #: includes/admin/class-settings-ui.php:3075
-#: includes/admin/class-settings-ui.php:3109
-#: includes/admin/class-settings-ui.php:3157
+#: includes/admin/class-settings-ui.php:3103
+#: includes/admin/class-settings-ui.php:3137
+#: includes/admin/class-settings-ui.php:3185
 msgid "Forbidden"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1953
-#: includes/admin/class-settings-ui.php:1956
-#: includes/admin/class-settings-ui.php:2228
-#: includes/admin/class-settings-ui.php:2231
+#: includes/admin/class-settings-ui.php:1981
+#: includes/admin/class-settings-ui.php:1984
+#: includes/admin/class-settings-ui.php:2256
 #: includes/admin/class-settings-ui.php:2259
-#: includes/admin/class-settings-ui.php:2262
-#: includes/admin/class-settings-ui.php:2376
-#: includes/admin/class-settings-ui.php:2379
-#: includes/admin/class-settings-ui.php:2483
-#: includes/admin/class-settings-ui.php:2486
-#: includes/admin/class-settings-ui.php:2538
-#: includes/admin/class-settings-ui.php:2541
-#: includes/admin/class-settings-ui.php:2598
-#: includes/admin/class-settings-ui.php:2601
-#: includes/admin/class-settings-ui.php:2965
-#: includes/admin/class-settings-ui.php:2968
-#: includes/admin/class-settings-ui.php:3016
-#: includes/admin/class-settings-ui.php:3019
-#: includes/admin/class-settings-ui.php:3053
+#: includes/admin/class-settings-ui.php:2287
+#: includes/admin/class-settings-ui.php:2290
+#: includes/admin/class-settings-ui.php:2404
+#: includes/admin/class-settings-ui.php:2407
+#: includes/admin/class-settings-ui.php:2511
+#: includes/admin/class-settings-ui.php:2514
+#: includes/admin/class-settings-ui.php:2566
+#: includes/admin/class-settings-ui.php:2569
+#: includes/admin/class-settings-ui.php:2626
+#: includes/admin/class-settings-ui.php:2629
+#: includes/admin/class-settings-ui.php:2993
+#: includes/admin/class-settings-ui.php:2996
+#: includes/admin/class-settings-ui.php:3044
+#: includes/admin/class-settings-ui.php:3047
 #: includes/admin/class-settings-ui.php:3081
+#: includes/admin/class-settings-ui.php:3109
 msgid "Invalid nonce"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1981
+#: includes/admin/class-settings-ui.php:2009
 msgid "Signed share link expiry is invalid."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1984
+#: includes/admin/class-settings-ui.php:2012
 msgid "Available from date is invalid."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1987
+#: includes/admin/class-settings-ui.php:2015
 msgid "Archive date is invalid."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1990
+#: includes/admin/class-settings-ui.php:2018
 msgid "Expiry date is invalid."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1998
+#: includes/admin/class-settings-ui.php:2026
 msgid "Archive date must be later than the availability date."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2001
+#: includes/admin/class-settings-ui.php:2029
 msgid "Expiry date must be later than the availability date."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2016
+#: includes/admin/class-settings-ui.php:2044
 msgid "Name is required."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2024
+#: includes/admin/class-settings-ui.php:2052
 msgid "Your document name contains emoji or special characters that your site database cannot store. Remove those characters from the name, or update your database to use utf8mb4."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2060
+#: includes/admin/class-settings-ui.php:2088
 msgid "Save failed. Please try again."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2153
+#: includes/admin/class-settings-ui.php:2181
 msgid "Invalid media selection."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2159
+#: includes/admin/class-settings-ui.php:2187
 msgid "Selected media file is missing or unreadable."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2168
+#: includes/admin/class-settings-ui.php:2196
 msgid "Selected media type is not allowed by the plugin settings."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2210
+#: includes/admin/class-settings-ui.php:2238
 msgid "Please upload a file or select one from the Media Library."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2269
+#: includes/admin/class-settings-ui.php:2297
 msgid "Select at least one document first."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2273
+#: includes/admin/class-settings-ui.php:2301
 msgid "Choose a valid bulk action."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2283
+#: includes/admin/class-settings-ui.php:2311
 msgid "Choose a category for the bulk category update."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2288
+#: includes/admin/class-settings-ui.php:2316
 msgid "Invalid category selected."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2351
+#: includes/admin/class-settings-ui.php:2379
 msgid "No documents were updated."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2384
+#: includes/admin/class-settings-ui.php:2412
 msgid "Add at least one file to the batch upload."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2398
+#: includes/admin/class-settings-ui.php:2426
 msgid "Invalid category selected for the batch upload."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2459
+#: includes/admin/class-settings-ui.php:2487
 msgid "Batch upload failed. Check the allowed file types and try again."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2503
-#: includes/admin/class-settings-ui.php:2558
+#: includes/admin/class-settings-ui.php:2531
+#: includes/admin/class-settings-ui.php:2586
 msgid "Version history is not enabled for this document."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2508
-#: includes/admin/class-settings-ui.php:2513
-#: includes/admin/class-settings-ui.php:2568
-#: includes/admin/class-settings-ui.php:2573
+#: includes/admin/class-settings-ui.php:2536
+#: includes/admin/class-settings-ui.php:2541
+#: includes/admin/class-settings-ui.php:2596
+#: includes/admin/class-settings-ui.php:2601
 msgid "Invalid version."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2563
+#: includes/admin/class-settings-ui.php:2591
 msgid "You cannot delete the current version."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2647
+#: includes/admin/class-settings-ui.php:2675
 msgid "Manage version history for documents that have older files saved."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2679
+#: includes/admin/class-settings-ui.php:2707
 msgid "No version history yet"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2680
+#: includes/admin/class-settings-ui.php:2708
 msgid "No documents currently have older versions saved."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2689
+#: includes/admin/class-settings-ui.php:2717
 msgid "Document"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2690
+#: includes/admin/class-settings-ui.php:2718
 msgid "Versions saved"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2708
+#: includes/admin/class-settings-ui.php:2736
 msgid "Delete all old versions for this document? This cannot be undone."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2753
-#: includes/admin/class-settings-ui.php:2896
-#: includes/core/class-cpt.php:84
+#: includes/admin/class-settings-ui.php:2781
+#: includes/admin/class-settings-ui.php:2924
+#: includes/core/class-cpt.php:90
 msgid "Edit Category"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2753
-#: includes/admin/class-settings-ui.php:2808
+#: includes/admin/class-settings-ui.php:2781
+#: includes/admin/class-settings-ui.php:2836
 msgid "Add Category"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2773
-#: includes/admin/class-settings-ui.php:2917
+#: includes/admin/class-settings-ui.php:2801
+#: includes/admin/class-settings-ui.php:2945
 msgid "Slug (optional)"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2780
-#: includes/admin/class-settings-ui.php:2924
+#: includes/admin/class-settings-ui.php:2808
+#: includes/admin/class-settings-ui.php:2952
 msgid "Parent category (optional)"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2787
-#: includes/admin/class-settings-ui.php:2931
+#: includes/admin/class-settings-ui.php:2815
+#: includes/admin/class-settings-ui.php:2959
 msgid "– No parent –"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2799
+#: includes/admin/class-settings-ui.php:2827
 msgid "About categories"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2801
+#: includes/admin/class-settings-ui.php:2829
 msgid "Categories are only used inside this plugin to organize documents."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2808
-#: includes/core/class-cpt.php:85
+#: includes/admin/class-settings-ui.php:2836
+#: includes/core/class-cpt.php:91
 msgid "Update Category"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2831
-#: includes/core/class-cpt.php:81
+#: includes/admin/class-settings-ui.php:2859
+#: includes/core/class-cpt.php:87
 msgid "All Categories"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2831
+#: includes/admin/class-settings-ui.php:2859
 msgid "Add, edit, or delete categories used for organizing documents."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2838
+#: includes/admin/class-settings-ui.php:2866
 msgid "No categories yet"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2839
+#: includes/admin/class-settings-ui.php:2867
 msgid "No categories yet."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2850
+#: includes/admin/class-settings-ui.php:2878
 msgid "Parent"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2884
+#: includes/admin/class-settings-ui.php:2912
 msgid "Delete this category? Documents will be left uncategorized."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2981
+#: includes/admin/class-settings-ui.php:3009
 msgid "Category name is required."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3025
-#: includes/admin/class-settings-ui.php:3030
+#: includes/admin/class-settings-ui.php:3053
+#: includes/admin/class-settings-ui.php:3058
 msgid "Invalid category."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3064
+#: includes/admin/class-settings-ui.php:3092
 msgid "An administrator revoked a document's signed share link."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3092
+#: includes/admin/class-settings-ui.php:3120
 msgid "An administrator regenerated a document's share-link signing secret; all previously issued links are now invalid."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3164
+#: includes/admin/class-settings-ui.php:3192
 msgid "Choose a settings export file to import."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3172
+#: includes/admin/class-settings-ui.php:3200
 msgid "That file does not look like a Kitgenix Document Manager export."
 msgstr ""
 
 #. translators: %d: number of categories created during import
-#: includes/admin/class-settings-ui.php:3212
+#: includes/admin/class-settings-ui.php:3240
 #, php-format
 msgid "An administrator imported plugin settings and %d new categories from an export file."
 msgstr ""
 
 #. translators: %s is the number of documents updated
-#: includes/admin/class-settings-ui.php:3260
+#: includes/admin/class-settings-ui.php:3288
 #, php-format
 msgid "%s document is now public."
 msgid_plural "%s documents are now public."
@@ -1599,7 +1619,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s is the number of documents updated
-#: includes/admin/class-settings-ui.php:3267
+#: includes/admin/class-settings-ui.php:3295
 #, php-format
 msgid "%s document is now private."
 msgid_plural "%s documents are now private."
@@ -1607,7 +1627,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s is the number of documents updated
-#: includes/admin/class-settings-ui.php:3274
+#: includes/admin/class-settings-ui.php:3302
 #, php-format
 msgid "%s document moved to the selected category."
 msgid_plural "%s documents moved to the selected category."
@@ -1615,7 +1635,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s is the number of documents updated
-#: includes/admin/class-settings-ui.php:3281
+#: includes/admin/class-settings-ui.php:3309
 #, php-format
 msgid "%s document category cleared."
 msgid_plural "%s document categories cleared."
@@ -1623,7 +1643,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s is the number of documents updated
-#: includes/admin/class-settings-ui.php:3288
+#: includes/admin/class-settings-ui.php:3316
 #, php-format
 msgid "%s document archived."
 msgid_plural "%s documents archived."
@@ -1631,7 +1651,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s is the number of documents updated
-#: includes/admin/class-settings-ui.php:3295
+#: includes/admin/class-settings-ui.php:3323
 #, php-format
 msgid "%s document lifecycle schedule cleared."
 msgid_plural "%s document lifecycle schedules cleared."
@@ -1639,7 +1659,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s is the number of documents updated
-#: includes/admin/class-settings-ui.php:3302
+#: includes/admin/class-settings-ui.php:3330
 #, php-format
 msgid "%s document moved to Trash."
 msgid_plural "%s documents moved to Trash."
@@ -1647,7 +1667,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s is the number of documents updated
-#: includes/admin/class-settings-ui.php:3309
+#: includes/admin/class-settings-ui.php:3337
 #, php-format
 msgid "%s document updated."
 msgid_plural "%s documents updated."
@@ -1655,229 +1675,257 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d is the position of the file in the batch upload
-#: includes/admin/class-settings-ui.php:3329
+#: includes/admin/class-settings-ui.php:3357
 #, php-format
 msgid "Document %d"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3368
+#: includes/admin/class-settings-ui.php:3396
 msgid "Could not save the document."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3378
+#: includes/admin/class-settings-ui.php:3406
 msgid "Save failed due to a database character set limitation (often caused by emoji/special characters). Try removing emoji/special characters from the name, or update the database to utf8mb4."
 msgstr ""
 
 #. translators: %s is the database error message
-#: includes/admin/class-settings-ui.php:3386
+#: includes/admin/class-settings-ui.php:3414
 #, php-format
 msgid "(Database error: %s)"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3398
+#: includes/admin/class-settings-ui.php:3426
 msgid "Event log cleared."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3405
+#: includes/admin/class-settings-ui.php:3433
 msgid "Log auto-delete setting saved."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3420
+#: includes/admin/class-settings-ui.php:3448
 msgid "Activity Log"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3420
+#: includes/admin/class-settings-ui.php:3448
 msgid "A record of recent plugin events. Entries show the timestamp, context, outcome, and a plain-English note. IP addresses and sensitive data are never stored here."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3427
+#: includes/admin/class-settings-ui.php:3455
 msgid "Auto-delete logs after"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3429
+#: includes/admin/class-settings-ui.php:3457
 msgid "7 days"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3430
+#: includes/admin/class-settings-ui.php:3458
 msgid "14 days"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3431
+#: includes/admin/class-settings-ui.php:3459
 msgid "30 days"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3433
+#: includes/admin/class-settings-ui.php:3461
 msgid "Save"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3434
+#: includes/admin/class-settings-ui.php:3462
 msgid "Log entries older than the selected period are removed automatically."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3436
+#: includes/admin/class-settings-ui.php:3464
 msgid "Clear all log entries?"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3436
+#: includes/admin/class-settings-ui.php:3464
 msgid "Clear log"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3444
+#: includes/admin/class-settings-ui.php:3472
 msgid "No events logged yet"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3445
+#: includes/admin/class-settings-ui.php:3473
 msgid "Activity will appear here as it happens."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3450
+#: includes/admin/class-settings-ui.php:3478
 msgid "Search log…"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3457
+#: includes/admin/class-settings-ui.php:3485
 msgid "Time"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3458
+#: includes/admin/class-settings-ui.php:3486
 msgid "Context"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3459
+#: includes/admin/class-settings-ui.php:3487
 msgid "Outcome"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3460
+#: includes/admin/class-settings-ui.php:3488
 msgid "Note"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3471
-#: includes/admin/class-settings-ui.php:3474
+#: includes/admin/class-settings-ui.php:3499
+#: includes/admin/class-settings-ui.php:3502
 #: includes/core/class-event-log.php:251
 msgid "Unknown time"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3493
+#: includes/admin/class-settings-ui.php:3521
 msgid "No matching log entries"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3509
+#: includes/admin/class-settings-ui.php:3537
 msgid "What the categories mean"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3510
+#: includes/admin/class-settings-ui.php:3538
 msgid "Some events are genuine problems that need attention; others are expected behavior and can be ignored."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3513
+#: includes/admin/class-settings-ui.php:3541
 msgid "An administrator saved changes on the plugin settings page."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3513
+#: includes/admin/class-settings-ui.php:3541
 msgid "None."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3514
+#: includes/admin/class-settings-ui.php:3542
 msgid "A user without permission attempted to upload or replace a document file."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3514
+#: includes/admin/class-settings-ui.php:3542
 msgid "Usually not a problem – WordPress blocked it correctly. If an admin was blocked, check their role/capabilities."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3515
+#: includes/admin/class-settings-ui.php:3543
 msgid "The upload could not be completed (no file reached the server, or WordPress rejected it as invalid, oversized, or incomplete)."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3515
+#: includes/admin/class-settings-ui.php:3543
 msgid "Check the file and your server's upload limits (upload_max_filesize, post_max_size), then try again."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3516
+#: includes/admin/class-settings-ui.php:3544
 msgid "The plugin's uploads folder could not be created or written to."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3516
+#: includes/admin/class-settings-ui.php:3544
 msgid "Check file permissions on wp-content/uploads. Contact your host if needed."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3517
+#: includes/admin/class-settings-ui.php:3545
 msgid "A file was rejected because its extension is not on the allowed list."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3517
+#: includes/admin/class-settings-ui.php:3545
 msgid "If the file is legitimate, add its extension in Settings → Allowed file types."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3518
+#: includes/admin/class-settings-ui.php:3546
 msgid "A file saved to disk, but WordPress could not create its attachment record."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3518
+#: includes/admin/class-settings-ui.php:3546
 msgid "Check database health and available storage."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3519
+#: includes/admin/class-settings-ui.php:3547
 msgid "A denied request had no share-link parameters at all."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3519
+#: includes/admin/class-settings-ui.php:3547
 msgid "None – this is the normal case for ordinary visits."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3520
+#: includes/admin/class-settings-ui.php:3548
 msgid "A share link was used after its expiry time had passed."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3520
+#: includes/admin/class-settings-ui.php:3548
 msgid "Usually not a problem – links are meant to expire. Ask the user to request a new link."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3521
+#: includes/admin/class-settings-ui.php:3549
 msgid "A share link was used after the document's share settings changed (a new link was issued since)."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3521
+#: includes/admin/class-settings-ui.php:3549
 msgid "Usually not a problem – ask the user to request a fresh link."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3522
+#: includes/admin/class-settings-ui.php:3550
 msgid "A share link's signature did not match its parameters – the URL was altered or fabricated."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3522
+#: includes/admin/class-settings-ui.php:3550
 msgid "Genuine issue. Investigate if it repeats from the same source; the block is working correctly."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3528
+#: includes/admin/class-settings-ui.php:3556
 msgid "What it means"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3529
+#: includes/admin/class-settings-ui.php:3557
 msgid "Action needed?"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3547
-#: includes/admin/class-settings-ui.php:3557
+#: includes/admin/class-settings-ui.php:3575
+#: includes/admin/class-settings-ui.php:3585
 msgid "Permission denied."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3570
+#: includes/admin/class-settings-ui.php:3598
 msgid "Plugin settings were saved via the admin settings page."
 msgstr ""
 
-#: includes/admin/class-site-health.php:17
+#: includes/admin/class-site-health.php:18
 msgid "Kitgenix Document Manager uploads directory"
 msgstr ""
 
-#: includes/admin/class-site-health.php:53
+#: includes/admin/class-site-health.php:23
+msgid "Kitgenix Document Manager direct file access"
+msgstr ""
+
+#: includes/admin/class-site-health.php:35
+msgid "Could not determine whether documents can be downloaded directly"
+msgstr ""
+
+#: includes/admin/class-site-health.php:43
+msgid "A loopback request to the uploads folder failed, so this could not be tested automatically. This can happen on local or firewalled sites and does not necessarily mean anything is wrong."
+msgstr ""
+
+#: includes/admin/class-site-health.php:59
+msgid "Documents can be downloaded directly, bypassing access rules"
+msgstr ""
+
+#: includes/admin/class-site-health.php:60
+msgid "Documents cannot be downloaded directly"
+msgstr ""
+
+#: includes/admin/class-site-health.php:69
+msgid "A file in the documents folder could be downloaded directly, bypassing this plugin's visibility, role and share-link checks. This is expected on servers (such as nginx) that do not honor the folder's .htaccess/web.config deny rules. Stored filenames are unguessable by default since 2.2.0, which limits the practical impact, but add a server-level rule like the one below for full protection."
+msgstr ""
+
+#: includes/admin/class-site-health.php:72
+msgid "A probe file in the documents folder could not be downloaded directly over HTTP."
+msgstr ""
+
+#: includes/admin/class-site-health.php:107
 msgid "Uploads directory is writable"
 msgstr ""
 
-#: includes/admin/class-site-health.php:53
+#: includes/admin/class-site-health.php:107
 msgid "Uploads directory is not writable"
 msgstr ""
 
-#: includes/admin/class-site-health.php:61
+#: includes/admin/class-site-health.php:115
 msgid "Could not resolve uploads directory."
 msgstr ""
 
@@ -1924,31 +1972,31 @@ msgstr ""
 msgid "No documents found in Trash."
 msgstr ""
 
-#: includes/core/class-cpt.php:78
+#: includes/core/class-cpt.php:84
 msgid "Document Categories"
 msgstr ""
 
-#: includes/core/class-cpt.php:79
+#: includes/core/class-cpt.php:85
 msgid "Document Category"
 msgstr ""
 
-#: includes/core/class-cpt.php:80
+#: includes/core/class-cpt.php:86
 msgid "Search Categories"
 msgstr ""
 
-#: includes/core/class-cpt.php:82
+#: includes/core/class-cpt.php:88
 msgid "Parent Category"
 msgstr ""
 
-#: includes/core/class-cpt.php:83
+#: includes/core/class-cpt.php:89
 msgid "Parent Category:"
 msgstr ""
 
-#: includes/core/class-cpt.php:86
+#: includes/core/class-cpt.php:92
 msgid "Add New Category"
 msgstr ""
 
-#: includes/core/class-cpt.php:87
+#: includes/core/class-cpt.php:93
 msgid "New Category Name"
 msgstr ""
 
@@ -2012,27 +2060,121 @@ msgstr ""
 msgid "No recent events recorded yet."
 msgstr ""
 
+#. translators: %s: file name
+#: includes/core/class-filename-migration.php:129
+#, php-format
+msgid "Skipped renaming %s to an unguessable filename: the file is missing or its folder is not writable."
+msgstr ""
+
+#. translators: %s: file name
+#: includes/core/class-filename-migration.php:150
+#, php-format
+msgid "Failed to rename %s to an unguessable filename."
+msgstr ""
+
+#: includes/core/class-library.php:216
+msgid "No documents match your search. Try different keywords or clear the filters."
+msgstr ""
+
+#: includes/core/class-library.php:217
+msgid "There are no documents available right now."
+msgstr ""
+
+#: includes/core/class-library.php:443
+msgid "Filter documents"
+msgstr ""
+
+#: includes/core/class-library.php:452
+msgid "Search by title or description…"
+msgstr ""
+
+#: includes/core/class-library.php:460
+msgid "All categories"
+msgstr ""
+
+#: includes/core/class-library.php:471
+msgid "File type"
+msgstr ""
+
+#: includes/core/class-library.php:473
+msgid "All types"
+msgstr ""
+
+#: includes/core/class-library.php:482
+msgid "Title (A–Z)"
+msgstr ""
+
+#: includes/core/class-library.php:483
+msgid "Newest first"
+msgstr ""
+
+#: includes/core/class-library.php:484
+msgid "Recently updated"
+msgstr ""
+
+#: includes/core/class-library.php:487
+msgid "Sort by"
+msgstr ""
+
+#: includes/core/class-library.php:498
+msgid "Clear filters"
+msgstr ""
+
+#: includes/core/class-library.php:519
+msgid "Documents pages"
+msgstr ""
+
+#: includes/core/class-library.php:522
+msgid "Previous"
+msgstr ""
+
+#. translators: %s: page number.
+#: includes/core/class-library.php:538
+#, php-format
+msgid "Page %s"
+msgstr ""
+
+#: includes/core/class-library.php:544
+msgid "Next"
+msgstr ""
+
+#: includes/core/class-library.php:554
+msgid "No matching documents."
+msgstr ""
+
+#: includes/core/class-library.php:554
+msgid "No documents."
+msgstr ""
+
+#. translators: 1: first result number, 2: last result number, 3: total number of documents.
+#: includes/core/class-library.php:562
+#, php-format
+msgid "Showing %1$s–%2$s of %3$s document"
+msgid_plural "Showing %1$s–%2$s of %3$s documents"
+msgstr[0] ""
+msgstr[1] ""
+
 #. translators: 1: previous lifecycle state, 2: new lifecycle state
 #: includes/core/class-lifecycle.php:107
 #, php-format
 msgid "A document moved from \"%1$s\" to \"%2$s\"."
 msgstr ""
 
-#: includes/core/class-shortcode.php:96
+#: includes/core/class-shortcode.php:154
 msgid "View"
 msgstr ""
 
 #. translators: 1: document title, 2: lifecycle status label. Only shown to users who can manage documents.
-#: includes/core/class-shortcode.php:257
+#: includes/core/class-shortcode.php:298
 #, php-format
 msgid "\"%1$s\" is not visible to other visitors right now (status: %2$s)."
 msgstr ""
 
-#: includes/core/class-shortcode.php:378
+#: includes/core/class-shortcode.php:419
 msgid "File Type"
 msgstr ""
 
-#: includes/core/class-shortcode.php:381
+#: includes/core/class-shortcode.php:422
 msgid "File Size"
 msgstr ""
 
@@ -2061,40 +2203,40 @@ msgid "The uploads folder is not writable. Contact your host or administrator."
 msgstr ""
 
 #. translators: %s: error message returned by wp_handle_upload()
-#: includes/core/class-uploader.php:191
+#: includes/core/class-uploader.php:192
 #, php-format
 msgid "Upload failed: %s"
 msgstr ""
 
-#: includes/core/class-uploader.php:194
+#: includes/core/class-uploader.php:195
 msgid "Upload failed: WordPress could not process the uploaded file."
 msgstr ""
 
-#: includes/core/class-uploader.php:199
+#: includes/core/class-uploader.php:200
 msgid "Upload failed. Please check the file and try again."
 msgstr ""
 
-#: includes/core/class-uploader.php:208
+#: includes/core/class-uploader.php:209
 msgid "Upload failed: the uploaded file could not be located on disk after processing."
 msgstr ""
 
-#: includes/core/class-uploader.php:209
+#: includes/core/class-uploader.php:210
 msgid "The uploaded file could not be found after processing. Please try again."
 msgstr ""
 
-#: includes/core/class-uploader.php:223
+#: includes/core/class-uploader.php:224
 msgid "Upload rejected: the file extension is not on the allowed list."
 msgstr ""
 
-#: includes/core/class-uploader.php:224
+#: includes/core/class-uploader.php:225
 msgid "This file type is not allowed. Check Settings → Allowed file types."
 msgstr ""
 
-#: includes/core/class-uploader.php:237
+#: includes/core/class-uploader.php:238
 msgid "Upload failed: WordPress could not create the attachment record for the uploaded file."
 msgstr ""
 
-#: includes/core/class-uploader.php:238
+#: includes/core/class-uploader.php:239
 msgid "The file was uploaded but could not be saved to the media library. Please try again."
 msgstr ""
 

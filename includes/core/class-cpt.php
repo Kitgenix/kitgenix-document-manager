@@ -35,10 +35,16 @@ final class CPT {
             'not_found_in_trash' => __( 'No documents found in Trash.', 'kitgenix-document-manager' ),
         ];
 
+        // Deliberately omits the singular `edit_post`/`read_post`/`delete_post`
+        // meta caps: mapping them to the same flat string used below made that
+        // string ambiguous between "has the flat management capability" (no
+        // post needed) and "can act on this specific post" (needs one), which
+        // made WordPress's map_meta_cap() treat every check of the flat
+        // capability as a delete_post check with a missing post ID. Leaving
+        // them unset lets WordPress derive its own singular meta caps from
+        // `capability_type` and resolve them via the primitive caps below,
+        // which still all point at the one flat capability.
         $caps = [
-            'edit_post'              => Capabilities::CAPABILITY,
-            'read_post'              => Capabilities::CAPABILITY,
-            'delete_post'            => Capabilities::CAPABILITY,
             'edit_posts'             => Capabilities::CAPABILITY,
             'edit_others_posts'      => Capabilities::CAPABILITY,
             'publish_posts'          => Capabilities::CAPABILITY,

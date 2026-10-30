@@ -8,7 +8,7 @@
 
 **Estimated runtime:** 11 to 13 minutes (about 2,150 spoken words). To bring it under 11 minutes, trim Section 10 (For Developers) and Tip 6.
 
-**Plugin version covered:** 2.1.0 (requires WordPress 6.0+ and PHP 8.1+)
+**Plugin version covered:** 2.2.0 (requires WordPress 6.0+ and PHP 8.2+)
 
 ---
 
@@ -260,7 +260,7 @@ One: choose your slugs carefully at the start. The slug is the permanent part of
 
 [ON SCREEN: Tip 2: "Upload sensitive files fresh, and check your server".]
 
-Two: upload sensitive documents directly rather than reusing Media Library files. And if your site runs on Nginx, add a rule to block direct access to the plugin's uploads folder. Apache and IIS are protected automatically, but WordPress plugins can't change Nginx settings.
+Two: upload sensitive documents directly rather than reusing Media Library files. And if your site runs on Nginx, add a rule to block direct access to the plugin's uploads folder. Apache and IIS are protected automatically, but WordPress plugins can't change Nginx settings. Stored files get random, unguessable names either way, and Tools → Site Health tells you whether the folder is exposed and shows the exact Nginx rule to add.
 
 [ON SCREEN: Tip 3: "Restricted = at least one rule".]
 

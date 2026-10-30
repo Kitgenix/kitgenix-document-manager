@@ -2,7 +2,7 @@
 
 .kitgenix-document-manager-cards {
 	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
+	grid-template-columns: repeat(var(--kitgenix-document-manager-columns, 4), minmax(0, 1fr));
 	gap: 14px;
 	align-items: stretch;
 }
@@ -191,4 +191,126 @@
 	margin: 0;
 	font-size: 0.92em;
 	color: var(--kitgenix-text-muted, rgba(0, 0, 0, 0.7));
+}
+
+/* ---------------------------------------------------------------------------
+   Document library – [kitgenix_document_manager_library]
+   ------------------------------------------------------------------------- */
+
+.kitgenix-document-manager-library {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.kitgenix-document-manager-library__filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 12px;
+	margin: 0;
+}
+
+.kitgenix-document-manager-library__field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	flex: 0 1 180px;
+	min-width: 0;
+}
+
+.kitgenix-document-manager-library__field--search {
+	flex: 1 1 260px;
+}
+
+.kitgenix-document-manager-library__field label {
+	font-size: 0.85em;
+	font-weight: 600;
+	color: var(--kitgenix-text-muted, rgba(0, 0, 0, 0.7));
+}
+
+.kitgenix-document-manager-library__field input,
+.kitgenix-document-manager-library__field select {
+	width: 100%;
+	box-sizing: border-box;
+	min-height: 38px;
+}
+
+.kitgenix-document-manager-library__actions {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.kitgenix-document-manager-library__submit {
+	min-height: 38px;
+}
+
+/* With JS, results update as you type/select, so the Apply button is redundant. */
+.kitgenix-document-manager-library.is-enhanced .kitgenix-document-manager-library__submit {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.kitgenix-document-manager-library__status {
+	margin: 0;
+	font-size: 0.92em;
+	color: var(--kitgenix-text-muted, rgba(0, 0, 0, 0.7));
+}
+
+.kitgenix-document-manager-library__empty {
+	margin: 0;
+	padding: 24px 12px;
+	text-align: center;
+	border: 1px dashed var(--kitgenix-border-color, rgba(0, 0, 0, 0.12));
+	border-radius: 10px;
+}
+
+.kitgenix-document-manager-library.is-loading .kitgenix-document-manager-library__results,
+.kitgenix-document-manager-library.is-loading .kitgenix-document-manager-library__empty {
+	opacity: 0.55;
+	transition: opacity 0.15s ease;
+}
+
+.kitgenix-document-manager-library__pagination ul {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.kitgenix-document-manager-library__pagination a,
+.kitgenix-document-manager-library__pagination span {
+	display: inline-block;
+	min-width: 2.2em;
+	padding: 6px 10px;
+	border: 1px solid var(--kitgenix-border-color, rgba(0, 0, 0, 0.12));
+	border-radius: 8px;
+	text-align: center;
+	text-decoration: none;
+	line-height: 1.2;
+}
+
+.kitgenix-document-manager-library__pagination span[aria-current="page"] {
+	font-weight: 700;
+	border-color: currentColor;
+}
+
+.kitgenix-document-manager-library__pagination .kitgenix-document-manager-library__ellipsis {
+	align-self: center;
+	padding: 0 2px;
+}
+
+@media (max-width: 600px) {
+	.kitgenix-document-manager-library__field {
+		flex: 1 1 100%;
+	}
 }

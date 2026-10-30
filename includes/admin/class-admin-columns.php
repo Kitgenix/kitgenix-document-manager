@@ -9,6 +9,7 @@ use function KitgenixDocumentManager\Core\kitgenix_document_manager_get_document
 use function KitgenixDocumentManager\Core\kitgenix_document_manager_get_document_signed_share_url;
 use function KitgenixDocumentManager\Core\kitgenix_document_manager_stable_url;
 use function KitgenixDocumentManager\Core\kitgenix_document_manager_get_document_visibility;
+use function KitgenixDocumentManager\Core\kitgenix_document_manager_display_filename;
 
 final class Admin_Columns {
 
@@ -81,7 +82,7 @@ final class Admin_Columns {
 
             $path = get_attached_file( $aid );
             $path = is_string( $path ) ? $path : '';
-            $name = $path ? wp_basename( $path ) : '';
+            $name = $path ? kitgenix_document_manager_display_filename( $path ) : '';
 
             $type = $name ? wp_check_filetype( $name ) : [];
             $ext = isset( $type['ext'] ) ? strtoupper( (string) $type['ext'] ) : '';

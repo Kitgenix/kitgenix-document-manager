@@ -85,6 +85,64 @@ final class Shortcode {
             'kitgenix_document_manager_document'
         );
 
+        $opts = self::resolve_card_options( (array) $atts );
+
+        $slugs_raw = (string) ( $atts['slugs'] ?? '' );
+        if ( $slugs_raw !== '' ) {
+            $parts = preg_split( '/\s*,\s*/', trim( $slugs_raw ), -1, PREG_SPLIT_NO_EMPTY );
+            $parts = is_array( $parts ) ? $parts : [];
+            $slugs = [];
+            foreach ( $parts as $p ) {
+                $s = sanitize_title_with_dashes( (string) $p );
+                if ( $s !== '' ) {
+                    $slugs[] = $s;
+                }
+            }
+            $slugs = array_values( array_unique( $slugs ) );
+        } else {
+            $slug = sanitize_title_with_dashes( (string) ( $atts['slug'] ?? '' ) );
+            $slugs = $slug !== '' ? [ $slug ] : [];
+        }
+
+        if ( empty( $slugs ) ) {
+            return '';
+        }
+
+        self::ensure_public_styles();
+
+        $cards = '';
+        foreach ( $slugs as $slug ) {
+            $post = get_page_by_path( $slug, OBJECT, CPT::POST_TYPE );
+            if ( ! ( $post instanceof \WP_Post ) || $post->post_status !== 'publish' ) {
+                continue;
+            }
+
+            $card = self::render_card( $post, $slug, $opts );
+            if ( $card !== '' ) {
+                $cards .= $card;
+            }
+        }
+
+        if ( $cards === '' ) {
+            return '';
+        }
+
+        if ( count( $slugs ) > 1 ) {
+            return '<div class="kitgenix-document-manager-cards" role="list" aria-label="' . esc_attr__( 'Documents', 'kitgenix-document-manager' ) . '">' . $cards . '</div>';
+        }
+
+        return $cards;
+    }
+
+    /**
+     * Resolve card presentation options from the Frontend settings, with
+     * per-shortcode attribute overrides. Shared by the document card and
+     * library shortcodes so both render identical cards.
+     *
+     * @param array $atts Shortcode attributes (unknown keys are ignored).
+     * @return array{button_label:string,button_style:string,open_new_tab:bool,show_type:bool,show_size:bool,show_description:bool,card_classes:string,card_style_attr:string}
+     */
+    public static function resolve_card_options( array $atts ): array {
         $settings = function_exists( __NAMESPACE__ . '\\kitgenix_document_manager_get_settings' )
             ? kitgenix_document_manager_get_settings()
             : [];
@@ -188,51 +246,34 @@ final class Shortcode {
             $show_description = in_array( $show_desc_raw, [ '1', 'true', 'yes', 'y', 'on' ], true );
         }
 
-        $slugs_raw = (string) ( $atts['slugs'] ?? '' );
-        if ( $slugs_raw !== '' ) {
-            $parts = preg_split( '/\s*,\s*/', trim( $slugs_raw ), -1, PREG_SPLIT_NO_EMPTY );
-            $parts = is_array( $parts ) ? $parts : [];
-            $slugs = [];
-            foreach ( $parts as $p ) {
-                $s = sanitize_title_with_dashes( (string) $p );
-                if ( $s !== '' ) {
-                    $slugs[] = $s;
-                }
-            }
-            $slugs = array_values( array_unique( $slugs ) );
-        } else {
-            $slug = sanitize_title_with_dashes( (string) ( $atts['slug'] ?? '' ) );
-            $slugs = $slug !== '' ? [ $slug ] : [];
-        }
+        return [
+            'button_label'     => $button_label,
+            'button_style'     => $button_style,
+            'open_new_tab'     => $open_new_tab,
+            'show_type'        => $show_type,
+            'show_size'        => $show_size,
+            'show_description' => $show_description,
+            'card_classes'     => $card_classes,
+            'card_style_attr'  => $card_style_attr,
+        ];
+    }
 
-        if ( empty( $slugs ) ) {
-            return '';
-        }
-
-        self::ensure_public_styles();
-
-        $cards = '';
-        foreach ( $slugs as $slug ) {
-            $post = get_page_by_path( $slug, OBJECT, CPT::POST_TYPE );
-            if ( ! ( $post instanceof \WP_Post ) || $post->post_status !== 'publish' ) {
-                continue;
-            }
-
-            $card = self::render_document_card( $post, $slug, $button_label, $button_style, $open_new_tab, $show_type, $show_size, $show_description, $card_classes, $card_style_attr );
-            if ( $card !== '' ) {
-                $cards .= $card;
-            }
-        }
-
-        if ( $cards === '' ) {
-            return '';
-        }
-
-        if ( count( $slugs ) > 1 ) {
-            return '<div class="kitgenix-document-manager-cards" role="list" aria-label="' . esc_attr__( 'Documents', 'kitgenix-document-manager' ) . '">' . $cards . '</div>';
-        }
-
-        return $cards;
+    /**
+     * Render a single document card using options from resolve_card_options().
+     */
+    public static function render_card( \WP_Post $post, string $slug, array $opts ): string {
+        return self::render_document_card(
+            $post,
+            $slug,
+            (string) $opts['button_label'],
+            (string) $opts['button_style'],
+            (bool) $opts['open_new_tab'],
+            (bool) $opts['show_type'],
+            (bool) $opts['show_size'],
+            (bool) $opts['show_description'],
+            (string) $opts['card_classes'],
+            (string) $opts['card_style_attr']
+        );
     }
 
     /**
@@ -262,13 +303,13 @@ final class Shortcode {
             . '</div>';
     }
 
-    private static function ensure_public_styles(): void {
+    public static function ensure_public_styles(): void {
         if ( ! function_exists( 'wp_register_style' ) || ! function_exists( 'wp_enqueue_style' ) ) {
             return;
         }
 
         if ( function_exists( 'wp_style_is' ) && ! wp_style_is( 'kitgenix-document-manager-public', 'registered' ) ) {
-            $ver = defined( 'KITGENIX_DOCUMENT_MANAGER_VERSION' ) ? (string) KITGENIX_DOCUMENT_MANAGER_VERSION : '1.1.1';
+            $ver = defined( 'KITGENIX_DOCUMENT_MANAGER_VERSION' ) ? (string) KITGENIX_DOCUMENT_MANAGER_VERSION : '2.2.0';
             $css_file = defined( 'KITGENIX_DOCUMENT_MANAGER_DIR' ) ? (string) KITGENIX_DOCUMENT_MANAGER_DIR . 'assets/css/public.css' : '';
             $css_ver  = ( $css_file && file_exists( $css_file ) ) ? (string) filemtime( $css_file ) : $ver;
 

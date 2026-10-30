@@ -8,10 +8,10 @@
  * Author Support URI: https://kitgenix.com/plugins/kitgenix-document-manager/support
  * Feature Request URI: https://kitgenix.com/plugins/kitgenix-document-manager/feature-request
  * Description:       Manage document downloads with stable links, granular access, lifecycle scheduling, and usage analytics.
- * Version:           2.1.2
+ * Version:           2.2.0
  * Requires at least: 6.0
- * Tested up to:      7.1
- * Requires PHP:      8.1
+ * Tested up to:      7.4
+ * Requires PHP:      8.2
  * Author:            Kitgenix
  * Author URI:        https://kitgenix.com/
  * License:           GPLv3 or later
@@ -609,7 +609,7 @@ if ( ! function_exists( 'kitgenix_document_manager_register_admin_ui_style' ) ) 
             return;
         }
 
-        $ver      = defined( 'KITGENIX_DOCUMENT_MANAGER_VERSION' ) ? (string) KITGENIX_DOCUMENT_MANAGER_VERSION : '2.0.0';
+        $ver      = defined( 'KITGENIX_DOCUMENT_MANAGER_VERSION' ) ? (string) KITGENIX_DOCUMENT_MANAGER_VERSION : '2.2.0';
         $css_file = plugin_dir_path( __FILE__ ) . 'assets/css/kitgenix-admin-ui.css';
         $css_ver  = file_exists( $css_file ) ? (string) filemtime( $css_file ) : $ver;
 
@@ -632,7 +632,7 @@ add_action( 'admin_enqueue_scripts', function ( string $hook_suffix ): void {
         return;
     }
 
-    $ver = defined( 'KITGENIX_DOCUMENT_MANAGER_VERSION' ) ? (string) KITGENIX_DOCUMENT_MANAGER_VERSION : '2.0.0';
+    $ver = defined( 'KITGENIX_DOCUMENT_MANAGER_VERSION' ) ? (string) KITGENIX_DOCUMENT_MANAGER_VERSION : '2.2.0';
     wp_register_style( 'kitgenix-hub', plugins_url( 'assets/css/kitgenix-hub.css', __FILE__ ), [], $ver );
     wp_enqueue_style( 'kitgenix-hub' );
 
@@ -644,7 +644,7 @@ add_action( 'admin_enqueue_scripts', function ( string $hook_suffix ): void {
 // Constants (guarded)
 // -----------------------------------------------------------------------------
 if ( ! defined( 'KITGENIX_DOCUMENT_MANAGER_VERSION' ) ) {
-    define( 'KITGENIX_DOCUMENT_MANAGER_VERSION', '2.1.2' );
+    define( 'KITGENIX_DOCUMENT_MANAGER_VERSION', '2.2.0' );
 }
 if ( ! defined( 'KITGENIX_DOCUMENT_MANAGER_FILE' ) ) {
     define( 'KITGENIX_DOCUMENT_MANAGER_FILE', __FILE__ );
@@ -681,7 +681,9 @@ require_once KITGENIX_DOCUMENT_MANAGER_INCLUDES_DIR . 'core/class-attachment-gua
 require_once KITGENIX_DOCUMENT_MANAGER_INCLUDES_DIR . 'core/class-lifecycle.php';
 require_once KITGENIX_DOCUMENT_MANAGER_INCLUDES_DIR . 'core/class-script-handler.php';
 require_once KITGENIX_DOCUMENT_MANAGER_INCLUDES_DIR . 'core/class-shortcode.php';
+require_once KITGENIX_DOCUMENT_MANAGER_INCLUDES_DIR . 'core/class-library.php';
 require_once KITGENIX_DOCUMENT_MANAGER_INCLUDES_DIR . 'core/class-rest.php';
+require_once KITGENIX_DOCUMENT_MANAGER_INCLUDES_DIR . 'core/class-filename-migration.php';
 
 require_once KITGENIX_DOCUMENT_MANAGER_INCLUDES_DIR . 'admin/class-admin-menu.php';
 require_once KITGENIX_DOCUMENT_MANAGER_INCLUDES_DIR . 'admin/class-admin-options.php';
@@ -705,6 +707,7 @@ add_action( 'plugins_loaded', static function (): void {
     \KitgenixDocumentManager\Core\Event_Log::init();
     \KitgenixDocumentManager\Core\Script_Handler::init();
     \KitgenixDocumentManager\Core\Shortcode::init();
+    \KitgenixDocumentManager\Core\Library::init();
     \KitgenixDocumentManager\Core\Rest::init();
 
     kitgenix_document_manager_maybe_upgrade();
@@ -715,6 +718,7 @@ add_action( 'plugins_loaded', static function (): void {
         \KitgenixDocumentManager\Admin\Admin_Options::init();
         \KitgenixDocumentManager\Admin\Settings_UI::init();
         \KitgenixDocumentManager\Admin\Site_Health::init();
+        \KitgenixDocumentManager\Core\Filename_Migration::init();
     }
 } );
 

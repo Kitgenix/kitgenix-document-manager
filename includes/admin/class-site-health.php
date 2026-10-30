@@ -5,6 +5,7 @@ defined( 'ABSPATH' ) || exit;
 
 use function KitgenixDocumentManager\Core\kitgenix_document_manager_upload_dir;
 use function KitgenixDocumentManager\Core\kitgenix_document_manager_ensure_upload_dir;
+use function KitgenixDocumentManager\Core\kitgenix_document_manager_direct_access_status;
 
 final class Site_Health {
 
@@ -18,7 +19,60 @@ final class Site_Health {
             'test'  => [ __CLASS__, 'test_uploads_dir' ],
         ];
 
+        $tests['direct']['kitgenix_document_manager_direct_access'] = [
+            'label' => __( 'Kitgenix Document Manager direct file access', 'kitgenix-document-manager' ),
+            'test'  => [ __CLASS__, 'test_direct_access' ],
+        ];
+
         return $tests;
+    }
+
+    public static function test_direct_access(): array {
+        $status = kitgenix_document_manager_direct_access_status();
+
+        if ( ! $status['checked'] ) {
+            return [
+                'label'       => __( 'Could not determine whether documents can be downloaded directly', 'kitgenix-document-manager' ),
+                'status'      => 'recommended',
+                'badge'       => [
+                    'label' => __( 'Kitgenix Document Manager', 'kitgenix-document-manager' ),
+                    'color' => 'orange',
+                ],
+                'description' => sprintf(
+                    '<p>%s</p>',
+                    esc_html__( 'A loopback request to the uploads folder failed, so this could not be tested automatically. This can happen on local or firewalled sites and does not necessarily mean anything is wrong.', 'kitgenix-document-manager' )
+                ),
+                'actions'     => '',
+                'test'        => 'kitgenix_document_manager_direct_access',
+            ];
+        }
+
+        $exposed = ! empty( $status['exposed'] );
+
+        $nginx_rule = sprintf(
+            "location ^~ /wp-content/uploads/%s/ {\n    deny all;\n}",
+            'kitgenix-document-manager'
+        );
+
+        return [
+            'label'       => $exposed
+                ? __( 'Documents can be downloaded directly, bypassing access rules', 'kitgenix-document-manager' )
+                : __( 'Documents cannot be downloaded directly', 'kitgenix-document-manager' ),
+            'status'      => $exposed ? 'critical' : 'good',
+            'badge'       => [
+                'label' => __( 'Kitgenix Document Manager', 'kitgenix-document-manager' ),
+                'color' => $exposed ? 'red' : 'green',
+            ],
+            'description' => $exposed
+                ? sprintf(
+                    '<p>%s</p><pre>%s</pre>',
+                    esc_html__( 'A file in the documents folder could be downloaded directly, bypassing this plugin\'s visibility, role and share-link checks. This is expected on servers (such as nginx) that do not honor the folder\'s .htaccess/web.config deny rules. Stored filenames are unguessable by default since 2.2.0, which limits the practical impact, but add a server-level rule like the one below for full protection.', 'kitgenix-document-manager' ),
+                    esc_html( $nginx_rule )
+                )
+                : sprintf( '<p>%s</p>', esc_html__( 'A probe file in the documents folder could not be downloaded directly over HTTP.', 'kitgenix-document-manager' ) ),
+            'actions'     => '',
+            'test'        => 'kitgenix_document_manager_direct_access',
+        ];
     }
 
     public static function test_uploads_dir(): array {
