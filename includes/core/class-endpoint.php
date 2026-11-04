@@ -114,7 +114,11 @@ final class Endpoint {
         if ( $basedir ) {
             $real_base = realpath( $basedir );
             $real_file = realpath( $filepath );
-            if ( $real_base && $real_file && strpos( $real_file, $real_base ) !== 0 ) {
+            // Require the separator right after the base dir, so a sibling directory that
+            // merely starts with the same characters (e.g. "uploads-private") can't pass a
+            // bare strpos() prefix check.
+            $real_base_prefix = $real_base ? rtrim( $real_base, '/\\' ) . DIRECTORY_SEPARATOR : '';
+            if ( $real_base_prefix && $real_file && strpos( $real_file, $real_base_prefix ) !== 0 ) {
                 self::send_404();
             }
         }
