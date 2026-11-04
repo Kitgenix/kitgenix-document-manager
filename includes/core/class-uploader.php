@@ -46,18 +46,6 @@ final class Uploader {
     }
 
     /**
-     * Check whether one or more files were included in the current request.
-     *
-     * @param string $key Field name to check.
-     * @return bool
-     */
-    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- callers must verify nonces/capabilities before invoking this helper.
-    // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- wrapper intentionally inspects $_FILES.
-    public static function has_incoming_files( string $key = 'kitgenix_document_manager_bulk_files' ): bool {
-        return ! empty( self::get_incoming_files( $key ) );
-    }
-
-    /**
      * Return uploaded file entries for a multi-file field.
      *
      * @param string $key Field name to retrieve.

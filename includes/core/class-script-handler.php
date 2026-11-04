@@ -50,6 +50,9 @@ final class Script_Handler {
         $ui_js_file  = defined( 'KITGENIX_DOCUMENT_MANAGER_DIR' ) ? (string) KITGENIX_DOCUMENT_MANAGER_DIR . 'assets/js/kitgenix-admin-tabs.js' : '';
         $ui_js_ver   = ( $ui_js_file && file_exists( $ui_js_file ) ) ? (string) filemtime( $ui_js_file ) : $ver;
 
+        $components_js_file = defined( 'KITGENIX_DOCUMENT_MANAGER_DIR' ) ? (string) KITGENIX_DOCUMENT_MANAGER_DIR . 'assets/js/kitgenix-admin-components.js' : '';
+        $components_js_ver  = ( $components_js_file && file_exists( $components_js_file ) ) ? (string) filemtime( $components_js_file ) : $ver;
+
         if ( $is_settings ) {
             wp_enqueue_style(
                 'kitgenix-document-manager-admin',
@@ -65,11 +68,20 @@ final class Script_Handler {
                 $ui_js_ver,
                 true
             );
+
+            // Provides the shared live table search (data-kitgenix-table-search) used by the Log tab.
+            wp_enqueue_script(
+                'kitgenix-admin-components',
+                defined( 'KITGENIX_DOCUMENT_MANAGER_FILE' ) ? plugins_url( 'assets/js/kitgenix-admin-components.js', KITGENIX_DOCUMENT_MANAGER_FILE ) : '',
+                [],
+                $components_js_ver,
+                true
+            );
         }
 
         wp_enqueue_style( 'kitgenix-document-manager-admin-ui' );
 
-        // Shared admin JS provides copy-to-clipboard and modal wiring; safe on editor screens.
+        // This plugin's own admin.js provides copy-to-clipboard and modal wiring; safe on editor screens.
         wp_enqueue_script(
             'kitgenix-document-manager-admin',
             defined( 'KITGENIX_DOCUMENT_MANAGER_FILE' ) ? plugins_url( 'assets/js/admin.js', KITGENIX_DOCUMENT_MANAGER_FILE ) : '',

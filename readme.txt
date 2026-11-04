@@ -279,6 +279,12 @@ Security release: stored documents now get unguessable filenames, so they cannot
 
 == Changelog ==
 
+= Version to be confirmed (date to be confirmed) =
+
+* Fix: The Log tab's search box and the nested-category `<select>` indentation were broken by two separate bugs. The shared `kitgenix-admin-components.js` script (which powers the Log tab's live search) was never enqueued on the settings screen, so typing into the search box did nothing — it is now correctly enqueued. A prior version-bump pass had also corrupted the category dropdown's indentation marker into a literal version/date string; it now correctly shows "— " per nesting level again.
+* Dev: Removed two unreferenced internal helper methods left over from earlier refactors (`Event_Log::get_log_text()`, `Uploader::has_incoming_files()`).
+* Dev: Removed an unused duplicate brand icon file (`assets/images/logos/kitgenix-white-favixon.svg`, a typo'd duplicate of `kitgenix-white-favicon.svg`) and stray macOS `.DS_Store` files.
+
 = 2.2.0 (30 October 2026) =
 
 * Fix: Viewing a document inline no longer inflates its view count or exhausts a signed share link's use limit. Browsers stream PDFs and other inline-viewable files as many separate byte-range requests, and every one of them was previously counted as a full view or download, so a single open could add dozens of views and a link set to "1 use" could be exhausted by the first fraction of a second of loading, 403-ing the rest of the file for the person it was sent to. Only the first byte-range request of a transfer (or a plain, non-range request) is now counted, and repeat countable requests for the same document from the same visitor within a 30-minute window are deduplicated so one view or download is never counted twice, using a hashed visitor fingerprint plus a short-lived, self-verifying session cookie - neither of which is stored or usable for access control.

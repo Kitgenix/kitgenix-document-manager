@@ -460,7 +460,7 @@ final class Library {
                 . '<option value="">' . esc_html__( 'All categories', 'kitgenix-document-manager' ) . '</option>';
             foreach ( $category_options as $option ) {
                 $html .= '<option value="' . esc_attr( $option['slug'] ) . '"' . selected( $cat, $option['slug'], false ) . '>'
-                    . esc_html( str_repeat( '2.2.0 – 30 October 2026 ', (int) $option['depth'] ) . $option['name'] )
+                    . esc_html( str_repeat( '— ', (int) $option['depth'] ) . $option['name'] )
                     . '</option>';
             }
             $html .= '</select></div>';
