@@ -601,7 +601,7 @@ final class Library {
         }
 
         if ( function_exists( 'wp_script_is' ) && ! wp_script_is( 'kitgenix-document-manager-public', 'registered' ) ) {
-            $ver     = defined( 'KITGENIX_DOCUMENT_MANAGER_VERSION' ) ? (string) KITGENIX_DOCUMENT_MANAGER_VERSION : '2.2.0';
+            $ver     = defined( 'KITGENIX_DOCUMENT_MANAGER_VERSION' ) ? (string) KITGENIX_DOCUMENT_MANAGER_VERSION : '2.3.0';
             $js_file = defined( 'KITGENIX_DOCUMENT_MANAGER_DIR' ) ? (string) KITGENIX_DOCUMENT_MANAGER_DIR . 'assets/js/public.js' : '';
             $js_ver  = ( $js_file && file_exists( $js_file ) ) ? (string) filemtime( $js_file ) : $ver;
 

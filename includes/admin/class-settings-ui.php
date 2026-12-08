@@ -355,7 +355,7 @@ final class Settings_UI {
             . '<li class="kitgenix-menu-item ' . ( $default_tab === 'settings' ? 'kitgenix-active' : '' ) . '"><a class="kitgenix-menu-link ' . ( $default_tab === 'settings' ? 'kitgenix-active' : '' ) . ' kitgenix-tab-trigger" href="' . esc_url( $base_tab_url . '&tab=settings#kitgenix-tab-settings' ) . '" data-kitgenix-tab="settings">' . esc_html__( 'Settings', 'kitgenix-document-manager' ) . '</a></li>'
             . '<li class="kitgenix-menu-item ' . ( $default_tab === 'frontend' ? 'kitgenix-active' : '' ) . '"><a class="kitgenix-menu-link ' . ( $default_tab === 'frontend' ? 'kitgenix-active' : '' ) . ' kitgenix-tab-trigger" href="' . esc_url( $base_tab_url . '&tab=frontend#kitgenix-tab-frontend' ) . '" data-kitgenix-tab="frontend">' . esc_html__( 'Frontend', 'kitgenix-document-manager' ) . '</a></li>'
             . '<li class="kitgenix-menu-item ' . ( $default_tab === 'log' ? 'kitgenix-active' : '' ) . '"><a class="kitgenix-menu-link ' . ( $default_tab === 'log' ? 'kitgenix-active' : '' ) . ' kitgenix-tab-trigger" href="' . esc_url( $base_tab_url . '&tab=log#kitgenix-tab-log' ) . '" data-kitgenix-tab="log">' . esc_html__( 'Log', 'kitgenix-document-manager' ) . '</a></li>'
-            . '<li class="kitgenix-menu-item ' . ( $default_tab === 'support' ? 'kitgenix-active' : '' ) . '"><a class="kitgenix-menu-link ' . ( $default_tab === 'support' ? 'kitgenix-active' : '' ) . ' kitgenix-tab-trigger" href="' . esc_url( $base_tab_url . '&tab=support#kitgenix-tab-support' ) . '" data-kitgenix-tab="support">' . esc_html__( 'Support', 'kitgenix-document-manager' ) . '</a></li>'
+            . '<li class="kitgenix-menu-item ' . ( $default_tab === 'support' ? 'kitgenix-active' : '' ) . '"><a class="kitgenix-menu-link ' . ( $default_tab === 'support' ? 'kitgenix-active' : '' ) . ' kitgenix-tab-trigger" href="' . esc_url( $base_tab_url . '&tab=support#kitgenix-tab-support' ) . '" data-kitgenix-tab="support">' . esc_html__( 'Help', 'kitgenix-document-manager' ) . '</a></li>'
             . '</ul>'
             . '</div>'
             . '<div class="kitgenix-topbar-right" aria-label="Topbar actions">'
@@ -407,9 +407,13 @@ final class Settings_UI {
         self::render_log_tab();
         echo '</div>';
 
-        echo '</div>';
+        // Help, community and follow links: shown on the Help tab only.
+        echo '<div class="kitgenix-help-links" data-kitgenix-tab-show-on="support"' . ( 'support' === $default_tab ? '' : ' hidden="hidden"' ) . '>';
         self::render_sidebar();
         echo '</div>';
+
+        echo '</div>'; // .kitgenix-settings-content
+        echo '</div>'; // .kitgenix-settings-layout
 
         echo '</div>';
     }
@@ -1343,15 +1347,19 @@ final class Settings_UI {
             echo '</div>'; // .kitgenix-card (All Documents)
         }
 
-        // Add Document / Batch Upload – below the table.
-        // Add/edit form.
-        echo '<div class="kitgenix-card">'
-            . '<div class="kitgenix-card-head">'
-            . '<div class="kitgenix-card-head-main">'
+        // Add Document / Batch Upload – below the table, collapsed so the list leads the
+        // tab. Add opens by itself while editing or when there are no documents yet.
+        $add_open = $is_edit || empty( $docs );
+        echo '<div class="kitgenix-card" data-kitgenix-collapsible>'
+            . '<button type="button" class="kitgenix-collapsible-trigger" aria-expanded="' . ( $add_open ? 'true' : 'false' ) . '">'
+            . '<span class="kitgenix-card-head-main">'
             . '<span class="kitgenix-card-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 2.5h5.5L15 6v11a.5.5 0 0 1-.5.5h-8A.5.5 0 0 1 6 17V3a.5.5 0 0 1 0-.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"></path><path d="M11.25 2.5V6h3.75" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"></path></svg></span>'
-            . '<div class="kitgenix-card-head-text"><h3>' . ( $is_edit ? esc_html__( 'Edit Document', 'kitgenix-document-manager' ) : esc_html__( 'Add Document', 'kitgenix-document-manager' ) ) . '</h3></div>'
-            . '</div>'
-            . '</div>'
+            . '<span class="kitgenix-card-head-text"><span class="kitgenix-collapsible-title">' . ( $is_edit ? esc_html__( 'Edit Document', 'kitgenix-document-manager' ) : esc_html__( 'Add Document', 'kitgenix-document-manager' ) ) . '</span>'
+            . '<span class="kitgenix-collapsible-desc">' . esc_html__( 'Upload a file and set its visibility, access, sharing and schedule.', 'kitgenix-document-manager' ) . '</span></span>'
+            . '</span>'
+            . '<svg class="kitgenix-collapsible-chevron" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+            . '</button>'
+            . '<div class="kitgenix-collapsible-panel"' . ( $add_open ? '' : ' hidden' ) . '>'
             . '<div class="kitgenix-card-body">'
             . '<form method="post" enctype="multipart/form-data" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">'
             . '<input type="hidden" name="action" value="kitgenix_document_manager_document_save" />'
@@ -1488,15 +1496,17 @@ final class Settings_UI {
         }
         echo '</div>';
 
-        echo '</form></div></div>';
+        echo '</form></div></div></div>'; // form, .kitgenix-card-body, .kitgenix-collapsible-panel, .kitgenix-card
 
-        echo '<div class="kitgenix-card kitgenix-document-manager-bulk-upload-card">'
-            . '<div class="kitgenix-card-head">'
-            . '<div class="kitgenix-card-head-main">'
+        echo '<div class="kitgenix-card kitgenix-document-manager-bulk-upload-card" data-kitgenix-collapsible>'
+            . '<button type="button" class="kitgenix-collapsible-trigger" aria-expanded="false">'
+            . '<span class="kitgenix-card-head-main">'
             . '<span class="kitgenix-card-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 3v10M10 3l4 4M10 3 6 7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path><path d="M3.5 13v2.5a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V13" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>'
-            . '<div class="kitgenix-card-head-text"><h3>' . esc_html__( 'Batch Upload', 'kitgenix-document-manager' ) . '</h3><p>' . esc_html__( 'Drop multiple files to create one document per file with shared visibility, category, and versioning defaults.', 'kitgenix-document-manager' ) . '</p></div>'
-            . '</div>'
-            . '</div>'
+            . '<span class="kitgenix-card-head-text"><span class="kitgenix-collapsible-title">' . esc_html__( 'Batch Upload', 'kitgenix-document-manager' ) . '</span><span class="kitgenix-collapsible-desc">' . esc_html__( 'Drop multiple files to create one document per file with shared visibility, category, and versioning defaults.', 'kitgenix-document-manager' ) . '</span></span>'
+            . '</span>'
+            . '<svg class="kitgenix-collapsible-chevron" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+            . '</button>'
+            . '<div class="kitgenix-collapsible-panel" hidden>'
             . '<div class="kitgenix-card-body">'
             . '<form method="post" enctype="multipart/form-data" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="kitgenix-document-manager-bulk-upload-form" data-kitgenix-bulk-upload-form="1">'
             . '<input type="hidden" name="action" value="kitgenix_document_manager_documents_bulk_upload" />';
@@ -1572,8 +1582,9 @@ final class Settings_UI {
         submit_button( __( 'Create Documents from Files', 'kitgenix-document-manager' ), 'primary', 'submit', false );
         echo '</div>';
 
-        echo '</form></div>';
-        echo '</div>';
+        echo '</form></div>'; // form, .kitgenix-card-body
+        echo '</div>'; // .kitgenix-collapsible-panel
+        echo '</div>'; // .kitgenix-card
 
     }
 

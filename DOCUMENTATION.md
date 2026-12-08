@@ -23,7 +23,7 @@ The plugin wraps ordinary WordPress attachments in a managed "document" layer so
 | Field | Value |
 |---|---|
 | Plugin Name | Kitgenix Document Manager |
-| Version | 2.2.0 (`kitgenix-document-manager.php`) |
+| Version | 2.3.0 (`kitgenix-document-manager.php`) |
 | Requires at least (WP) | 6.0 |
 | Tested up to (WP) | 7.4 |
 | Requires PHP | 8.2 |
@@ -87,7 +87,7 @@ assets/
    - `kitgenix_hub_get_wporg_active_installs()`, `kitgenix_hub_get_wporg_ratings()`, `kitgenix_hub_get_wporg_media()` — cached (`DAY_IN_SECONDS` transients) lookups against `plugins_api()` used only to decorate the Hub page with install counts/ratings/icons for the other Kitgenix plugins.
    - `kitgenix_render_admin_page()` — renders the Hub page: a grid of cards for every known Kitgenix plugin (Document Manager, Turnstile CAPTCHA, Custom Tabs for WooCommerce, Order Tracking, PDF Invoicing, Stock Sync, MultiStore, Image Optimizer, Affiliate Link Manager) with Install/Activate/Open/Details/Review/Support actions.
    - Admin CSS (`kitgenix-admin-ui.css`) is registered — not enqueued — on every `is_admin()` request, and explicitly enqueued by `Script_Handler::enqueue_admin()` on the plugin's settings/editor screens. Thickbox, the `plugin-install` style, and `kitgenix-hub.css` are only enqueued when `page=kitgenix` (the shared Hub page itself) — not on the Document Manager settings screen.
-2. Plugin constants are defined (guarded): `KITGENIX_DOCUMENT_MANAGER_VERSION` (`2.2.0`), `_FILE`, `_DIR`, `_URL`, `_INCLUDES_DIR`, `_ASSETS_URL`, `_TEXT_DOMAIN` (`kitgenix-document-manager`), `_OPTION_NAME` (`kitgenix_document_manager_settings`).
+2. Plugin constants are defined (guarded): `KITGENIX_DOCUMENT_MANAGER_VERSION` (`2.3.0`), `_FILE`, `_DIR`, `_URL`, `_INCLUDES_DIR`, `_ASSETS_URL`, `_TEXT_DOMAIN` (`kitgenix-document-manager`), `_OPTION_NAME` (`kitgenix_document_manager_settings`).
 3. All `includes/core/*.php` and `includes/admin/*.php` class files are `require_once`'d directly (no autoloader/Composer — see below).
 4. On `plugins_loaded`, a closure initializes the core singletons in order: `Capabilities::init()`, `CPT::init()`, `Endpoint::init()`, `Attachment_Guard::init()`, `Lifecycle::init()`, `Event_Log::init()`, `Script_Handler::init()`, `Shortcode::init()`, `Library::init()`, `Rest::init()`. It then calls `kitgenix_document_manager_maybe_upgrade()` (idempotent, see below), and if `is_admin()`, also calls `Capabilities::add_caps()` and initializes `Admin_Options::init()`, `Settings_UI::init()`, `Site_Health::init()`, `Filename_Migration::init()`.
    - Note: translations are **not** explicitly loaded via `load_plugin_textdomain()` — the code comment states this is unnecessary for a WordPress.org-hosted plugin (auto-loaded translations).
@@ -579,7 +579,7 @@ There is no plugin-owned frontend template, archive, or single-document page —
 
 - Text domain: `kitgenix-document-manager` (declared in the plugin header; every translatable string in the codebase consistently uses this domain).
 - Domain Path: `/languages`.
-- `languages/kitgenix-document-manager.pot` is present (generated via WP-CLI 2.12.0, `Project-Id-Version: ... 2.2.0`, `POT-Creation-Date: 2026-10-22`). **No `.po` or `.mo` files are shipped** — translations rely on WordPress.org's own translation infrastructure for the hosted plugin.
+- `languages/kitgenix-document-manager.pot` is present (generated via WP-CLI 2.12.0, `Project-Id-Version: ... 2.3.0`, `POT-Creation-Date: 2026-12-07`). **No `.po` or `.mo` files are shipped** — translations rely on WordPress.org's own translation infrastructure for the hosted plugin.
 - The plugin does **not** call `load_plugin_textdomain()`; a code comment states this is intentional/unnecessary for a WordPress.org-hosted plugin whose translations load automatically.
 - Translator comments (`/* translators: ... */`) are used correctly ahead of every `sprintf()`/`_n()` call that takes a placeholder.
 

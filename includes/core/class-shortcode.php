@@ -309,7 +309,7 @@ final class Shortcode {
         }
 
         if ( function_exists( 'wp_style_is' ) && ! wp_style_is( 'kitgenix-document-manager-public', 'registered' ) ) {
-            $ver = defined( 'KITGENIX_DOCUMENT_MANAGER_VERSION' ) ? (string) KITGENIX_DOCUMENT_MANAGER_VERSION : '2.2.0';
+            $ver = defined( 'KITGENIX_DOCUMENT_MANAGER_VERSION' ) ? (string) KITGENIX_DOCUMENT_MANAGER_VERSION : '2.3.0';
             $css_file = defined( 'KITGENIX_DOCUMENT_MANAGER_DIR' ) ? (string) KITGENIX_DOCUMENT_MANAGER_DIR . 'assets/css/public.css' : '';
             $css_ver  = ( $css_file && file_exists( $css_file ) ) ? (string) filemtime( $css_file ) : $ver;
 

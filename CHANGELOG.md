@@ -1,10 +1,14 @@
 # Changelog
 
-## Version to be confirmed – date to be confirmed
+## 2.3.0 – 8 December 2026
 
+- **Security:** Hardened the check that keeps document downloads inside the uploads folder. It compared file paths with a bare prefix match, so a file in a sibling folder whose name merely starts the same way (for example `uploads-private` next to `uploads`) could pass it through tampered attachment metadata. The check now requires a directory separator straight after the uploads path.
+- **Improved:** Tested up to WordPress 7.2. The readme previously claimed WordPress 7.4, a version that does not exist yet, which the WordPress.org Plugin Check rejects. The "Tested up to" line is also removed from the main plugin file header, as Plugin Check now requires it to be declared only in `readme.txt`.
+- **Fix:** A previous version-bump pass had accidentally replaced every literal em dash ("—") in `DOCUMENTATION.md` with the version/date string. Restored (63 occurrences).
 - **Fix:** The Log tab's search box and the nested-category `<select>` indentation were broken by two separate bugs. The shared `kitgenix-admin-components.js` script (which powers the Log tab's live search) was never enqueued on the settings screen, so typing into the search box did nothing — it is now correctly enqueued. A prior version-bump pass had also corrupted the category dropdown's indentation marker into a literal version/date string; it now correctly shows "— " per nesting level again.
 - **Dev:** Removed two unreferenced internal helper methods left over from earlier refactors (`Event_Log::get_log_text()`, `Uploader::has_incoming_files()`).
 - **Dev:** Removed an unused duplicate brand icon file (`assets/images/logos/kitgenix-white-favixon.svg`, a typo'd duplicate of `kitgenix-white-favicon.svg`) and stray macOS `.DS_Store` files.
+- **Dev:** Release packages leave out development notes (`ROADMAP.md`, `DOCUMENTATION.md`, `YOUTUBE-SCRIPT.md`) through new `.distignore` and `.gitattributes` files.
 
 ## 2.2.0 – 30 October 2026
 
